@@ -5,6 +5,7 @@ import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, Particles } from './fx';
 import { SeriesMark } from './Poster';
 import VisitorCounter from './VisitorCounter';
+import PortfolioPageLinks from './PortfolioPageLinks';
 
 export default function FinalCTA({ onReplay, onResume }: { onReplay: () => void; onResume: () => void }) {
   const ref = useRef<HTMLElement>(null);
@@ -105,6 +106,7 @@ export default function FinalCTA({ onReplay, onResume }: { onReplay: () => void;
       </div>
 
       <VisitorCounter />
+      <div className="relative mt-6 mb-10"><PortfolioPageLinks /></div>
 
       <footer className="absolute inset-x-0 bottom-0 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center">
         <div className="mb-2 text-base">

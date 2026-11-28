@@ -69,7 +69,7 @@ export default function ContactPage() {
             <h2 className="mt-3 font-display text-4xl tracking-wide">WHAT CAN I HELP WITH?</h2>
             <p className="mt-2 text-sm leading-relaxed text-mist">Share your contact details and a short note. Your email address is used only to reply to your inquiry.</p>
 
-            <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+            <form action={`mailto:${profile.email}`} method="post" encType="text/plain" onSubmit={handleSubmit} className="mt-7 space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="block text-xs font-semibold text-bone/85">Your name <span className="text-gold-bright">*</span>
                   <input className={fieldClass} name="name" type="text" autoComplete="name" placeholder="Full name" minLength={2} maxLength={100} required />

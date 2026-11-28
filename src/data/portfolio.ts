@@ -53,10 +53,10 @@ export const currentFocus: CurrentFocus[] = [
   { title: 'Equity Research Cohort', status: 'Learning', detail: 'Studying company analysis through The Valuation School’s Equity Research Cohort, including financial statements, valuation, sector analysis, annual reports, and research writing.', signal: 'The Valuation School', url: 'https://thevaluationschool.com/erc' },
 ];
 
-export type VentureStudy = { name: string; label: string; summary: string; proof: string[]; lessons: string; palette: Palette };
+export type VentureStudy = { name: string; url: string; label: string; summary: string; proof: string[]; lessons: string; palette: Palette };
 export const ventureStudies: VentureStudy[] = [
-  { name: 'Siftmirth', label: 'E-COMMERCE · BUILT & SOLD', summary: 'A personalized gift store built around thoughtful, custom-made products.', proof: ['$375 revenue', '~$195 estimated net profit', 'Sold for $1,000', '2026'], lessons: 'A compact case study of offer creation, customer acquisition, operations, and the decision to sell.', palette: { from: '#20180f', via: '#49351d', to: '#101113', accent: '#d9b46a' } },
-  { name: 'Monee Forum', label: 'YOUTUBE · BUILT & SOLD', summary: 'An online income and business education channel grown into a large creator asset.', proof: ['225K+ subscribers', 'Audience-led growth', 'Sold'], lessons: 'A case study in content packaging, consistency, audience growth, and building an asset with an exit in mind.', palette: { from: '#191511', via: '#3b2d1e', to: '#0b0c0e', accent: '#d9b46a' } },
+  { name: 'Siftmirth', url: '/ventures/siftmirth/', label: 'E-COMMERCE · BUILT & SOLD', summary: 'A personalized gift store built around thoughtful, custom-made products.', proof: ['$375 revenue', '~$195 estimated net profit', 'Sold for $1,000', '2026'], lessons: 'A compact case study of offer creation, customer acquisition, operations, and the decision to sell.', palette: { from: '#20180f', via: '#49351d', to: '#101113', accent: '#d9b46a' } },
+  { name: 'Monee Forum', url: '/ventures/monee-forum/', label: 'YOUTUBE · BUILT & SOLD', summary: 'An online income and business education channel grown into a large creator asset.', proof: ['225K+ subscribers', 'Audience-led growth', 'Sold'], lessons: 'A case study in content packaging, consistency, audience growth, and building an asset with an exit in mind.', palette: { from: '#191511', via: '#3b2d1e', to: '#0b0c0e', accent: '#d9b46a' } },
 ];
 
 export type MarketView = {
@@ -75,6 +75,10 @@ export type MarketView = {
 // Position logs are clearly identified as personal records, not public trade instructions.
 export const marketViews: MarketView[] = [
 ];
+
+export const researchLink = marketViews.length
+  ? { href: '/#journal', label: 'Read dated market views' }
+  : { href: '/newsletter/', label: 'Get Market Notes' };
 
 export type LibraryItem = {
   kind: 'Book' | 'PDF / Report' | 'Quote' | 'Resource';

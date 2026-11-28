@@ -23,11 +23,7 @@ import OpenJournal from './components/OpenJournal';
 import ResearchLibrary from './components/ResearchLibrary';
 import Newsletter from './components/Newsletter';
 import { EASE } from './components/fx';
-import StoryPage from './components/StoryPage';
-import ResumePage from './components/ResumePage';
-import NewsletterPage from './components/NewsletterPage';
-import LinksPage from './components/LinksPage';
-import ContactPage from './components/ContactPage';
+import { detailPageFor } from './detailPages';
 
 // Overlays are only needed on demand — split them out of the first load.
 const PlayIntro = lazy(() => import('./components/PlayIntro'));
@@ -48,16 +44,8 @@ function readStoredProfile(): ProfileId | null {
 }
 
 export default function App() {
-  const path = window.location.pathname.replace(/\/+$/, '') || '/';
-  if (path === '/resume') return <ResumePage />;
-  if (path === '/newsletter') return <NewsletterPage />;
-  if (path === '/links') return <LinksPage />;
-  if (path === '/contact') return <ContactPage />;
-  const story = path === '/ventures/siftmirth' ? 'siftmirth'
-    : path === '/ventures/monee-forum' ? 'monee-forum'
-      : null;
-
-  if (story) return <StoryPage story={story} />;
+  const detailPage = detailPageFor(window.location.pathname);
+  if (detailPage) return detailPage;
 
   return (
     <SmoothScrollProvider>

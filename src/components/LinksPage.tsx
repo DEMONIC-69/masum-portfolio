@@ -47,7 +47,7 @@ export default function LinksPage() {
         </nav>
         <header className="text-center">
           <figure className="mx-auto mb-5 grid h-28 w-28 place-items-end overflow-hidden rounded-full border border-gold-bright/40 bg-[radial-gradient(circle_at_50%_20%,rgba(217,180,106,.3),transparent_65%),#101114] shadow-[0_0_36px_rgba(217,180,106,.12)]">
-            <img src="/assets/masum-kaji-research-analyst.png" width="1347" height="1167" alt="Masum Kaji, research analyst, investor, and creator of TheMasumKaji" className="h-[118%] w-[118%] max-w-none object-contain object-bottom" />
+            <img src="/assets/portrait-144.webp" srcSet="/assets/portrait-144.webp 1x, /assets/portrait-288.webp 2x" width="144" height="125" alt="Masum Kaji, research analyst, investor, and creator of TheMasumKaji" className="h-[118%] w-[118%] max-w-none object-contain object-bottom" />
           </figure>
           <p className="text-[10px] font-bold uppercase tracking-[.32em] text-gold-bright">TheMasumKaji</p>
           <h1 className="mt-3 font-display text-6xl leading-[.88] tracking-wide sm:text-7xl">ALL THE<br />IMPORTANT LINKS</h1>

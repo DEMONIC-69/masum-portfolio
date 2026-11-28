@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
-import { projects, type Project } from '../data/portfolio';
+import { projects, researchLink, type Project } from '../data/portfolio';
 import { useDesktop, useReducedMotionPref } from '../hooks/useMedia';
 import { EASE, RevealText } from './fx';
 import ProjectCard from './ProjectCard';
@@ -22,10 +22,10 @@ function Intro() {
         <span className="h-px w-8 bg-gold-bright" /> Founder research desk
       </p>
       <RevealText as="h2" text="RESEARCH" className="font-display text-[clamp(3.5rem,9vw,8rem)] leading-[0.85] text-bone" />
-      <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-mist">A growing record of business case studies and market research, with dated views, evidence, scenarios, and risks.</p>
+      <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-mist">Explore my venture case studies and the markets I’m researching.</p>
       <div className="mt-6 flex flex-wrap gap-2">
-        <a href="#ventures" className="rounded-full border border-gold/50 bg-gold/10 px-3 py-2 text-[9px] font-bold uppercase tracking-[.16em] text-gold-bright transition hover:bg-gold/20">Siftmirth case file ↗</a>
-        <a href="#journal" className="rounded-full border border-white/15 px-3 py-2 text-[9px] font-bold uppercase tracking-[.16em] text-mist transition hover:border-white/35 hover:text-bone">Market journal ↗</a>
+        <a href="/ventures/siftmirth/" className="rounded-full border border-gold/50 bg-gold/10 px-3 py-2 text-[9px] font-bold uppercase tracking-[.16em] text-gold-bright transition hover:bg-gold/20">Siftmirth case file ↗</a>
+        <a href={researchLink.href} className="rounded-full border border-white/15 px-3 py-2 text-[9px] font-bold uppercase tracking-[.16em] text-mist transition hover:border-white/35 hover:text-bone">{researchLink.label} ↗</a>
       </div>
       <p className="mt-6 hidden text-xs tracking-[0.24em] text-smoke lg:block">SCROLL TO BROWSE →</p>
     </div>
@@ -34,7 +34,7 @@ function Intro() {
 
 function SiftmirthCaseFile() {
   return (
-    <a href="#ventures" className="group relative flex aspect-[3/4] w-[70vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl border border-gold/30 bg-[radial-gradient(90%_80%_at_100%_0%,rgba(217,180,106,.2),transparent_70%),linear-gradient(145deg,#1b1710,#0e0f11)] p-6 transition hover:-translate-y-1 hover:border-gold/70 sm:w-[44vw] lg:aspect-auto lg:h-[66vh] lg:w-[24vw] lg:p-7">
+    <a href="/ventures/siftmirth/" className="group relative flex aspect-[3/4] w-[70vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl border border-gold/30 bg-[radial-gradient(90%_80%_at_100%_0%,rgba(217,180,106,.2),transparent_70%),linear-gradient(145deg,#1b1710,#0e0f11)] p-6 transition hover:-translate-y-1 hover:border-gold/70 sm:w-[44vw] lg:aspect-auto lg:h-[66vh] lg:w-[24vw] lg:p-7">
       <div><p className="text-[9px] font-bold uppercase tracking-[.25em] text-gold-bright">Featured founder case file</p><h3 className="mt-5 font-display text-4xl tracking-wide text-bone">Siftmirth</h3><p className="mt-3 text-xs leading-relaxed text-mist">A one-person, AI-assisted gifting venture: product idea, operating model, recorded sales, costs, and exit.</p></div>
       <div><div className="grid grid-cols-2 gap-2"><span className="rounded-lg border border-white/10 bg-black/25 p-3"><span className="block text-[8px] uppercase tracking-widest text-smoke">Revenue</span><span className="mt-1 block font-display text-xl text-bone">$375</span></span><span className="rounded-lg border border-white/10 bg-black/25 p-3"><span className="block text-[8px] uppercase tracking-widest text-smoke">Est. net</span><span className="mt-1 block font-display text-xl text-gold-bright">~$195</span></span></div><span className="mt-5 inline-flex items-center gap-2 text-[9px] font-bold uppercase tracking-[.18em] text-gold-bright">Open the full case study <span className="transition-transform group-hover:translate-x-1">↗</span></span></div>
     </a>
@@ -43,9 +43,9 @@ function SiftmirthCaseFile() {
 
 function CoverageCard({ label, title, summary }: { label: string; title: string; summary: string }) {
   return (
-    <a href="#journal" className="group flex aspect-[3/4] w-[70vw] shrink-0 snap-start flex-col justify-between rounded-2xl border border-white/10 bg-gradient-to-br from-white/[.055] to-transparent p-6 transition hover:-translate-y-1 hover:border-white/25 sm:w-[44vw] lg:aspect-auto lg:h-[66vh] lg:w-[24vw] lg:p-7">
+    <a href={researchLink.href} className="group flex aspect-[3/4] w-[70vw] shrink-0 snap-start flex-col justify-between rounded-2xl border border-white/10 bg-gradient-to-br from-white/[.055] to-transparent p-6 transition hover:-translate-y-1 hover:border-white/25 sm:w-[44vw] lg:aspect-auto lg:h-[66vh] lg:w-[24vw] lg:p-7">
       <div><p className="text-[9px] font-bold uppercase tracking-[.25em] text-gold-bright">{label}</p><h3 className="mt-5 font-display text-3xl tracking-wide text-bone">{title}</h3><p className="mt-3 text-xs leading-relaxed text-mist">{summary}</p></div>
-      <span className="inline-flex items-center gap-2 text-[9px] font-bold uppercase tracking-[.18em] text-mist transition group-hover:text-bone">Read dated market views <span className="transition-transform group-hover:translate-x-1">↗</span></span>
+      <span className="inline-flex items-center gap-2 text-[9px] font-bold uppercase tracking-[.18em] text-mist transition group-hover:text-bone">{researchLink.label} <span className="transition-transform group-hover:translate-x-1">↗</span></span>
     </a>
   );
 }

@@ -7,7 +7,7 @@ mkdirSync(OUT, { recursive: true });
 
 const portrait = await sharp(INPUT).ensureAlpha().png().toBuffer();
 
-for (const outputWidth of [1100, 720, 420]) {
+for (const outputWidth of [1100, 720, 420, 288, 144]) {
   await sharp(portrait)
     .resize({ width: outputWidth })
     .webp({ quality: 86, alphaQuality: 90 })

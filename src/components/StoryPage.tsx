@@ -1,4 +1,4 @@
-import { ventureStudies } from '../data/portfolio';
+import { researchLink, ventureStudies } from '../data/portfolio';
 
 type Story = 'siftmirth' | 'monee-forum';
 
@@ -54,7 +54,7 @@ export default function StoryPage({ story }: { story: Story }) {
           <p className="mt-6 text-xs leading-relaxed text-smoke">The public record here is limited to the channel topic, subscriber milestone, and reported sale. Revenue, timeline, acquisition methods, and sale terms have not been provided for this case study.</p>
         </>}
 
-        <nav className="mt-10 flex flex-wrap gap-3" aria-label="Related pages"><a href="/#ventures" className={linkClass}>Venture case studies ↗</a><a href="/#journal" className={linkClass}>Market journal ↗</a><a href="/" className={linkClass}>Portfolio home ↗</a></nav>
+        <nav className="mt-10 flex flex-wrap gap-3" aria-label="Related pages"><a href="/#ventures" className={linkClass}>Venture case studies ↗</a><a href={researchLink.href} className={linkClass}>{researchLink.label} ↗</a><a href="/" className={linkClass}>Portfolio home ↗</a></nav>
       </article>
     </main>
   </div>;
