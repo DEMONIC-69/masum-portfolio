@@ -34,7 +34,7 @@ function receipt() {
   return sessionReceipt;
 }
 
-function VotePanel({ round, onVote, refresh }: { round: Round; onVote: (value: Ballot) => void; refresh: () => void }) {
+function VotePanel({ round, result, onVote, refresh }: { round: Round; result: Choice | null; onVote: (value: Ballot) => void; refresh: () => void }) {
   const [selected, setSelected] = useState<Choice | null>(null);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
@@ -60,9 +60,9 @@ function VotePanel({ round, onVote, refresh }: { round: Round; onVote: (value: B
     } finally { setSending(false); }
   }
   return <section className="rounded-2xl border border-gold/35 bg-ink-2 p-5 sm:p-7" aria-labelledby="ballot-heading">
-    <h3 id="ballot-heading" className="font-display text-3xl tracking-wide">{showTally ? 'Reader vote' : 'Make your call'}</h3>
+    <h3 id="ballot-heading" className="font-display text-3xl tracking-wide">{showTally ? 'Results by answer' : 'Make your call'}</h3>
     {showTally ? <>
-      <p className="mt-2 text-sm text-mist" aria-live="polite">{round.yourVote ? 'Your vote: ' + choices[round.yourVote] + ' · ' : ''}{total.toLocaleString('en-IN')} {total === 1 ? 'vote' : 'votes'}</p>
+      <p className="mt-2 text-sm text-mist" aria-live="polite">{round.yourVote ? 'Your vote: ' + choices[round.yourVote] + ' · ' : ''}{total.toLocaleString('en-IN')} reader {total === 1 ? 'vote' : 'votes'}</p>
       {total > 0 && <ul className="mt-6 space-y-4">{entries.map(([value, label]) => {
         const percent = Math.round(100 * round.votes[value] / total);
         return <li key={value}>
@@ -81,6 +81,17 @@ function VotePanel({ round, onVote, refresh }: { round: Round; onVote: (value: B
       <p className="mt-3 text-xs text-mist">One vote per browser per round. Voting reveals the reader split.</p>
     </form>}
     {error && <p role="alert" className="mt-3 text-sm text-bone">{error}</p>}
+    <div className="mt-5 border-t border-white/10 pt-4">
+      {result && round.yourVote && <p className="mb-2 text-sm text-bone">
+        {round.yourVote === result
+          ? `You correctly picked ${choices[result]}.`
+          : `You chose ${choices[round.yourVote]}. The official result was ${choices[result]}.`}
+      </p>}
+      {round.yourVote && (round.phase === 'open' || round.phase === 'closed') && <p className="mb-2 text-sm text-mist">
+        Check your answer here from {deadline(round.revealsAt)}.
+      </p>}
+      <a href="/newsletter/#subscribe" className={linkClass + ' inline-flex min-h-11 items-center text-sm'}>Get Market Notes by email <span aria-hidden="true" className="ml-1">→</span></a>
+    </div>
   </section>;
 }
 
@@ -104,7 +115,7 @@ function RoundDetails({ round, onVote, refresh }: { round: Round; onVote: (value
         {round.baseline && <p className="mt-6 border-l-2 border-gold/70 pl-4 text-sm text-mist">Starting rate on {day(round.baseline.day)}<br /><strong className="mt-1 inline-block text-2xl tabular-nums text-bone">{price(round.baseline.paise)}</strong> per {name}</p>}
       </section>
       <div className="min-w-0 p-4 pt-0 sm:p-6 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center"><p className="mb-2 text-xs font-semibold tracking-wide text-gold-bright">{roundStatus}</p>
-        <VotePanel round={round} onVote={onVote} refresh={refresh} />
+        <VotePanel round={round} result={result} onVote={onVote} refresh={refresh} />
       </div>
       <div className="px-5 pb-5 sm:px-8 sm:pb-8 lg:col-start-1 lg:row-start-2">
         <p className="text-sm leading-relaxed text-mist">Compare this week’s final published reference rate with last week’s, rounded to the nearest paisa.</p>
@@ -126,7 +137,6 @@ function RoundDetails({ round, onVote, refresh }: { round: Round; onVote: (value
       <button type="button" onClick={() => void copy()} className={linkClass}>{share === 'copied' ? 'Round link copied' : 'Copy round link'}</button>
       {round.previousWeek && <a href={roundLink(round.previousWeek)} className={linkClass}>Previous round</a>}
       {round.week !== round.currentWeek && <a href={settings.path} className={linkClass}>Current round</a>}
-      <a href="/newsletter/" className={linkClass}>Read Market Notes</a>
     </nav>
     {share === 'manual' && <label className="mt-3 block text-xs text-mist">Copy this round’s link<input readOnly value={permalink} onFocus={e => e.currentTarget.select()} className="mt-1 block w-full rounded border border-white/20 bg-ink-2 p-2 text-sm text-bone" /></label>}
   </>;
