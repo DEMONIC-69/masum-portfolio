@@ -1,5 +1,6 @@
 import { useRef, type MouseEvent, type ReactNode } from 'react';
 import note from '../data/koreaNote.json';
+import LeverageExplorer from './LeverageExplorer';
 
 const link = 'text-gold-bright underline decoration-gold/50 underline-offset-4 hover:text-bone';
 const sections = [
@@ -111,6 +112,7 @@ export default function KoreaResearch() {
                 ['0%','₹200','₹100','₹100','0%'],['−10%','₹180','₹100','₹80','−20%'],['−30%','₹140','₹100','₹40','−60%'],['−50%','₹100','₹100','₹0','−100%'],
               ]} />
               <p>At ₹180, selling the shares and repaying the loan leaves ₹80. The ₹20 loss is 10% of the original position and 20% of the investor’s starting capital. The same arithmetic magnifies a gain, while interest continues to accrue on the loan.</p>
+              <LeverageExplorer />
             </Section>
             <Section index={3}>
               <p>A broker can ask for more collateral while the investor still has equity. At a 140% maintenance threshold, ₹100 of borrowing needs ₹140 of eligible collateral. A 30% decline takes the original ₹200 position exactly to that threshold, with ₹40 of equity left. A further fall to ₹135 creates a ₹5 collateral shortfall even though the investor still has ₹35 of equity.</p>
