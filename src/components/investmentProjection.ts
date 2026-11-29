@@ -6,6 +6,10 @@ export interface InvestmentPoint {
   value: number;
 }
 
+export function sipMonthlyGrowth(annualReturn: number) {
+  return Math.exp(Math.log1p(annualReturn / 100) / 12);
+}
+
 export function projectInvestment(
   mode: InvestmentMode,
   amount: number,
@@ -22,7 +26,7 @@ export function projectInvestment(
     }));
   }
 
-  const monthlyGrowth = Math.exp(Math.log1p(annualRate) / 12);
+  const monthlyGrowth = sipMonthlyGrowth(annualReturn);
   const amounts: InvestmentPoint[] = [{ year: 0, invested: 0, value: 0 }];
   let value = 0;
 

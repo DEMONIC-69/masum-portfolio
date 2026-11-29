@@ -1,5 +1,7 @@
 import { Fragment, useEffect, useState } from 'react';
+import calculator from '../data/investmentCalculator.json';
 import { projectInvestment, type InvestmentMode, type InvestmentPoint } from './investmentProjection';
+import SipGoalTracker from './SipGoalTracker';
 
 const rupees = new Intl.NumberFormat('en-IN', {
   style: 'currency', currency: 'INR', maximumFractionDigits: 0,
@@ -223,6 +225,7 @@ export default function InvestmentCalculator() {
             SIP &amp; Lump Sum <span className="text-gold-bright">Calculator</span>
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-mist sm:text-base">See how a monthly investment or a one-time deposit could grow over time.</p>
+          {isSip && <a href={calculator.path + '#sip-goal'} className={linkClass + ' mt-3 inline-flex min-h-11 items-center'}>Track my SIP goal ↓</a>}
         </header>
         <div className="grid items-stretch gap-4 sm:gap-5 lg:grid-cols-[minmax(18.5rem,.85fr)_minmax(0,1.4fr)]">
           <section aria-labelledby="investment-inputs" className={panelClass}>
@@ -273,6 +276,7 @@ export default function InvestmentCalculator() {
           </section>
         </div>
         {points && <AnnualValues points={points} />}
+        {isSip && <SipGoalTracker monthly={amount} rate={rate} />}
         <section className="mt-7 max-w-4xl border-t border-white/12 pt-5 text-sm leading-relaxed text-mist" aria-labelledby="investment-method">
           <h2 id="investment-method" className="mb-1 font-semibold text-bone">How the estimate works</h2>
           <p>Monthly SIP contributions are made at the start of each month. The calculator converts your effective annual return to its monthly equivalent for SIP and compounds lump-sum investments annually. Returns can vary, and the projection excludes taxes, fees and inflation.</p>
