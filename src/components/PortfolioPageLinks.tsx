@@ -1,6 +1,9 @@
+import calculator from '../data/investmentCalculator.json';
+
 const pages = [
   ['Resume', '/resume/'],
   ['Market Notes', '/newsletter/'],
+  ['SIP Calculator', calculator.path],
   ['Siftmirth', '/ventures/siftmirth/'],
   ['Monee Forum', '/ventures/monee-forum/'],
   ['Contact', '/contact/'],

@@ -8,7 +8,13 @@ const generatedAt = '2026-11-27';
 const origin = 'https://masumkaji.tech';
 const korea = JSON.parse(await readFile(join(root, 'src/data/koreaNote.json'), 'utf8'));
 
+const calculator = JSON.parse(await readFile(join(root, 'src/data/investmentCalculator.json'), 'utf8'));
+
 const pages = [
+  {
+    url: origin + calculator.path, title: calculator.title + ' | Masum Kaji',
+    description: calculator.description, type: 'WebPage', date: calculator.date,
+  },
   {
     url: origin + korea.path, title: korea.title + ' | Market Notes by Masum Kaji',
     description: korea.description, type: 'Article', date: korea.date,
