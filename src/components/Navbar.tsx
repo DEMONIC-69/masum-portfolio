@@ -2,9 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { sectionMeta, viewerProfiles, type ProfileId, type SectionId } from '../data/portfolio';
 import { useSmoothScroll } from '../hooks/smoothScroll';
+import { useDesktop } from '../hooks/useMedia';
 import { SeriesMark } from './Poster';
 import { ProfileAvatar } from './ProfileSelector';
 import { EASE } from './fx';
+
+type SectionLink = { id: 'top' | SectionId; label: string };
 
 export default function Navbar({ order, profileId, onSwitch, onReplay }: { order: SectionId[]; profileId: ProfileId; onSwitch: (id: ProfileId) => void; onReplay: () => void }) {
   const { scrollY } = useScroll();
@@ -15,6 +18,12 @@ export default function Navbar({ order, profileId, onSwitch, onReplay }: { order
   const [active, setActive] = useState<string>('top');
   const { scrollTo } = useSmoothScroll();
   const menuRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const desktop = useDesktop();
+
+  useEffect(() => {
+    if (desktop) setMobileNav(false);
+  }, [desktop]);
 
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0;
@@ -48,10 +57,12 @@ export default function Navbar({ order, profileId, onSwitch, onReplay }: { order
 
   const go = (id: string) => {
     setMobileNav(false);
-    scrollTo(`#${id}`, { offset: id === 'top' ? 0 : -64 });
+    scrollTo(`#${id}`, { offset: id === 'top' ? 0 : -(barRef.current?.offsetHeight ?? 64) });
   };
 
   const current = viewerProfiles.find((p) => p.id === profileId)!;
+  const links: SectionLink[] = [{ id: 'top', label: 'Home' }, ...order.map((id) => ({ id, label: sectionMeta[id].nav }))];
+  const rows = [links.slice(0, 5), links.slice(5, 9), links.slice(9)].filter((row) => row.length > 0);
 
   return (
     <motion.header
@@ -60,34 +71,33 @@ export default function Navbar({ order, profileId, onSwitch, onReplay }: { order
       transition={{ duration: 0.45, ease: EASE }}
     >
       <div
-        className={`gutter flex h-16 items-center justify-between gap-6 transition-[background,backdrop-filter] duration-500 md:h-[72px] ${
-          solid || mobileNav ? 'bg-ink/80 backdrop-blur-xl' : 'bg-gradient-to-b from-black/80 to-transparent'
+        ref={barRef}
+        className={`gutter grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 border-b transition-[background,backdrop-filter] duration-500 md:h-[72px] lg:h-auto lg:min-h-[108px] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-x-6 lg:py-2.5 ${
+          solid || mobileNav ? 'border-white/10 bg-ink/90 backdrop-blur-xl' : 'border-transparent bg-gradient-to-b from-black/90 to-transparent lg:to-ink/60'
         }`}
       >
-        <div className="flex items-center gap-8 lg:gap-10">
-          <button type="button" onClick={() => go('top')} className="text-[22px]" aria-label="Back to top">
-            <SeriesMark />
-          </button>
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Sections">
-            <NavLink label="Home" active={active === 'top'} onClick={() => go('top')} />
-            {order.map((id) => (
-              <NavLink key={id} label={sectionMeta[id].nav} active={active === id} onClick={() => go(id)} />
-            ))}
-          </nav>
-        </div>
+        <button type="button" onClick={() => go('top')} className="justify-self-start text-[22px]" aria-label="Back to top">
+          <SeriesMark />
+        </button>
+        <nav className="hidden min-w-0 flex-col gap-0.5 lg:flex" aria-label="Sections">
+          <SectionRows rows={rows} active={active} onSelect={go} />
+        </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 justify-self-end">
           <button
             type="button"
             onClick={() => go('contact')}
-            className="hidden rounded-full border border-white/15 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] text-bone transition hover:border-gold-bright hover:text-gold-bright sm:block"
+            className="hidden whitespace-nowrap rounded-full border border-white/15 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] text-bone transition hover:border-gold-bright hover:text-gold-bright sm:block"
           >
             LET&apos;S BUILD
           </button>
           <div className="relative" ref={menuRef}>
             <button
               type="button"
-              onClick={() => setMenu((m) => !m)}
+              onClick={() => {
+                setMobileNav(false);
+                setMenu((m) => !m);
+              }}
               aria-haspopup="menu"
               aria-expanded={menu}
               aria-label={`Viewing as ${current.name}. Switch profile`}
@@ -149,7 +159,11 @@ export default function Navbar({ order, profileId, onSwitch, onReplay }: { order
             className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
             aria-label={mobileNav ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileNav}
-            onClick={() => setMobileNav((v) => !v)}
+            aria-controls="mobile-section-navigation"
+            onClick={() => {
+              setMenu(false);
+              setMobileNav((v) => !v);
+            }}
           >
             <motion.span className="block h-0.5 w-5 bg-bone" animate={{ rotate: mobileNav ? 45 : 0, y: mobileNav ? 4 : 0 }} />
             <motion.span className="block h-0.5 w-5 bg-bone" animate={{ rotate: mobileNav ? -45 : 0, y: mobileNav ? -4 : 0 }} />
@@ -160,26 +174,22 @@ export default function Navbar({ order, profileId, onSwitch, onReplay }: { order
       <AnimatePresence>
         {mobileNav && (
           <motion.nav
+            id="mobile-section-navigation"
             aria-label="Sections"
-            className="gutter border-b border-white/5 bg-ink/95 pb-6 pt-2 backdrop-blur-xl lg:hidden"
+            className="gutter max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-b border-white/10 bg-ink/95 pb-4 pt-2 backdrop-blur-xl md:max-h-[calc(100dvh-4.5rem)] lg:hidden"
             initial={{ clipPath: 'inset(0 0 100% 0)' }}
             animate={{ clipPath: 'inset(0 0 0% 0)' }}
             exit={{ clipPath: 'inset(0 0 100% 0)' }}
             transition={{ duration: 0.45, ease: EASE }}
           >
-            {[{ id: 'top', label: 'Home' }, ...order.map((id) => ({ id, label: sectionMeta[id].nav })), { id: 'contact', label: "Let's Build" }].map((l, i) => (
-              <motion.button
-                key={l.id}
-                type="button"
-                onClick={() => go(l.id)}
-                initial={{ opacity: 0, x: -12 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.05 * i }}
-                className={`block w-full py-3 text-left font-display text-3xl tracking-wide ${active === l.id ? 'text-gold-bright' : 'text-bone'}`}
-              >
-                {l.label}
-              </motion.button>
-            ))}
+            <SectionRows rows={rows} active={active} onSelect={go} mobile />
+            <button
+              type="button"
+              className="mx-auto mt-3 block min-h-10 rounded-full border border-white/15 px-4 text-xs font-semibold text-gold-bright hover:border-gold-bright sm:hidden"
+              onClick={() => go('contact')}
+            >
+              Let&apos;s Build
+            </button>
           </motion.nav>
         )}
       </AnimatePresence>
@@ -187,11 +197,38 @@ export default function Navbar({ order, profileId, onSwitch, onReplay }: { order
   );
 }
 
-function NavLink({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
-  return (
-    <button type="button" onClick={onClick} className={`relative text-[13px] font-medium transition ${active ? 'text-bone' : 'text-mist hover:text-bone'}`}>
-      {label}
-      {active && <motion.span layoutId="nav-underline" className="absolute -bottom-1.5 left-0 right-0 h-[2px] rounded bg-gold" />}
-    </button>
-  );
+function SectionRows({ rows, active, onSelect, mobile = false }: {
+  rows: SectionLink[][];
+  active: string;
+  onSelect: (id: SectionLink['id']) => void;
+  mobile?: boolean;
+}) {
+  const rowClass = mobile
+    ? 'flex flex-wrap items-center justify-center gap-x-1 border-b border-white/10 py-0.5 max-[359px]:gap-x-0.5 sm:gap-x-3'
+    : 'flex items-center justify-center gap-x-4 xl:gap-x-6';
+
+  return rows.map((row) => (
+    <ul key={row[0].id} className={rowClass}>
+      {row.map(({ id, label }) => (
+        <li key={id}>
+          <button
+            type="button"
+            aria-current={active === id ? 'location' : undefined}
+            onClick={() => onSelect(id)}
+            className={`relative flex items-center whitespace-nowrap px-1 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-bright ${
+              mobile ? 'min-h-10 text-xs max-[359px]:px-0.5 max-[359px]:text-[11px]' : 'min-h-7 text-[13px]'
+            } ${active === id ? 'text-bone' : 'text-mist hover:text-bone'}`}
+          >
+            {label}
+            {active === id && (
+              <motion.span
+                layoutId={mobile ? 'mobile-nav-underline' : 'nav-underline'}
+                className="absolute inset-x-1 bottom-0.5 h-0.5 rounded bg-gold"
+              />
+            )}
+          </button>
+        </li>
+      ))}
+    </ul>
+  ));
 }
