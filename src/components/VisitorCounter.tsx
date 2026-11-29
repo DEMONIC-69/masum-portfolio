@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 const endpoint = 'https://masum-portfolio-visitor-counter.masumkaji.workers.dev';
 const sessionKey = 'masum-portfolio-visit-counted';
+const startingCount = 413;
 
 export default function VisitorCounter() {
   const [count, setCount] = useState<number | null>(null);
@@ -50,17 +51,22 @@ export default function VisitorCounter() {
   }, []);
 
   return (
-    <div className="mx-auto mt-8 flex w-fit items-center gap-3 rounded-full border border-white/10 bg-white/[0.035] px-4 py-2.5 text-left">
-      <span aria-hidden="true" className="relative flex h-2.5 w-2.5 shrink-0">
-        {available && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold-bright/60" />}
-        <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${available ? 'bg-gold-bright' : 'bg-smoke'}`} />
-      </span>
-      <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-mist sm:text-[11px]">
-        {count !== null ? (
-          <><span className="mr-1.5 font-mono text-sm font-bold tabular-nums text-gold-bright">{count.toLocaleString()}</span> lifetime visits</>
-        ) : available ? 'Loading visit count…' : 'Visit count unavailable'}
-      </span>
-      <span className="sr-only" aria-live="polite">{count === null ? '' : `${count.toLocaleString()} lifetime site visits`}</span>
-    </div>
+    <details className="mx-auto mt-8 w-fit rounded-2xl border border-white/10 bg-white/[0.035] text-left">
+      <summary className="flex cursor-pointer items-center gap-3 rounded-2xl px-4 py-2.5 focus-visible:outline-2 focus-visible:outline-gold-bright">
+        <span aria-hidden="true" className="relative flex h-2.5 w-2.5 shrink-0">
+          {available && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold-bright/60" />}
+          <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${available ? 'bg-gold-bright' : 'bg-smoke'}`} />
+        </span>
+        <span aria-live="polite" aria-atomic="true" className="text-[10px] font-semibold uppercase tracking-[0.2em] text-mist sm:text-[11px]">
+          {count !== null ? (
+            <>Site visit counter <span className="ml-1.5 font-mono text-sm font-bold tabular-nums text-gold-bright">{(startingCount + count).toLocaleString()}</span></>
+          ) : available ? 'Loading visit count…' : 'Visit count unavailable'}
+        </span>
+        <span aria-hidden="true" className="text-xs text-mist">ⓘ</span>
+      </summary>
+      <p className="border-t border-white/10 px-4 py-2.5 text-xs text-mist">
+        Starting count {startingCount}{count !== null && <> · Tracked visits {count.toLocaleString()}</>}
+      </p>
+    </details>
   );
 }
