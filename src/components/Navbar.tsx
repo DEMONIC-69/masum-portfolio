@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
+import calculator from '../data/investmentCalculator.json';
 import { sectionMeta, viewerProfiles, type ProfileId, type SectionId } from '../data/portfolio';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { useDesktop } from '../hooks/useMedia';
@@ -62,7 +63,9 @@ export default function Navbar({ order, profileId, onSwitch, onReplay }: { order
 
   const current = viewerProfiles.find((p) => p.id === profileId)!;
   const links: SectionLink[] = [{ id: 'top', label: 'Home' }, ...order.map((id) => ({ id, label: sectionMeta[id].nav }))];
-  const rows = [links.slice(0, 5), links.slice(5, 9), links.slice(9)].filter((row) => row.length > 0);
+  // Group Research and Market Views together so the Recruiter menu also fits on narrow phones.
+  const lastRowStart = profileId === 'recruiter' ? 10 : 9;
+  const rows = [links.slice(0, 5), links.slice(5, lastRowStart), links.slice(lastRowStart)].filter((row) => row.length > 0);
 
   return (
     <motion.header
@@ -206,8 +209,11 @@ function SectionRows({ rows, active, onSelect, mobile = false }: {
   const rowClass = mobile
     ? 'flex flex-wrap items-center justify-center gap-x-1 border-b border-white/10 py-0.5 max-[359px]:gap-x-0.5 sm:gap-x-3'
     : 'flex items-center justify-center gap-x-4 xl:gap-x-6';
+  const itemClass = `relative flex items-center whitespace-nowrap px-1 font-medium text-mist transition-colors hover:text-bone aria-[current=location]:text-bone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-bright ${
+    mobile ? 'min-h-10 text-xs max-[359px]:px-0.5 max-[359px]:text-[11px]' : 'min-h-7 text-[13px]'
+  }`;
 
-  return rows.map((row) => (
+  return rows.map((row, index) => (
     <ul key={row[0].id} className={rowClass}>
       {row.map(({ id, label }) => (
         <li key={id}>
@@ -215,9 +221,7 @@ function SectionRows({ rows, active, onSelect, mobile = false }: {
             type="button"
             aria-current={active === id ? 'location' : undefined}
             onClick={() => onSelect(id)}
-            className={`relative flex items-center whitespace-nowrap px-1 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-bright ${
-              mobile ? 'min-h-10 text-xs max-[359px]:px-0.5 max-[359px]:text-[11px]' : 'min-h-7 text-[13px]'
-            } ${active === id ? 'text-bone' : 'text-mist hover:text-bone'}`}
+            className={itemClass}
           >
             {label}
             {active === id && (
@@ -229,6 +233,11 @@ function SectionRows({ rows, active, onSelect, mobile = false }: {
           </button>
         </li>
       ))}
+      {index === rows.length - 1 && (
+        <li>
+          <a href={calculator.path} className={itemClass}>SIP Calculator</a>
+        </li>
+      )}
     </ul>
   ));
 }
