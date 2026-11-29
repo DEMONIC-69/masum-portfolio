@@ -1,4 +1,5 @@
 /** Central portfolio data. Keep entries limited to facts Masum has confirmed. */
+import koreaNote from './koreaNote.json';
 
 // The site is served at the custom-domain root, including its nested article routes.
 const publicAsset = (path: string) => `/${path.replace(/^\/+/, '')}`;
@@ -60,6 +61,7 @@ export const ventureStudies: VentureStudy[] = [
 ];
 
 export type MarketView = {
+  url?: string;
   date: string;
   cadence: 'Daily' | 'Weekly' | 'Monthly';
   market: string;
@@ -74,6 +76,15 @@ export type MarketView = {
 };
 // Position logs are clearly identified as personal records, not public trade instructions.
 export const marketViews: MarketView[] = [
+  {
+    date: koreaNote.date, cadence: 'Weekly', market: 'South Korea · KOSPI',
+    title: koreaNote.title, summary: koreaNote.description, url: koreaNote.path,
+    thesis: 'Index concentration transmitted the chip sell-off. Borrowing amplified the effect on investor equity.',
+    evidence: ['The KOSPI closed at 4,697.51 on November 25.', 'Samsung Electronics and SK hynix represented 47.67% of KOSPI market value.'],
+    scenarios: ['A 10% fall on a position financed half with debt reduces starting equity by 20%, before costs.'],
+    risks: ['The amount of the session decline attributable to forced selling is unknown.'],
+    sources: [koreaNote.sources.close, koreaNote.sources.share, koreaNote.sources.reg],
+  },
 ];
 
 export const researchLink = marketViews.length

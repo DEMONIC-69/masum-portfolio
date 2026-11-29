@@ -28,5 +28,6 @@ function MarketCard({ view, index }: { view: MarketView; index: number }) {
   return <motion.article initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .55, delay: index * .05, ease: EASE }} className="block overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-white/[.045] to-transparent p-5 text-left">
       <div className="flex items-center justify-between gap-3"><span className="text-[10px] font-bold uppercase tracking-[.22em] text-gold-bright">{view.market}</span><span className="rounded-full border border-white/10 px-2.5 py-1 text-[9px] uppercase tracking-widest text-smoke">{view.cadence}</span></div>
       <p className="mt-5 text-[10px] uppercase tracking-[.18em] text-smoke">{view.date}</p><h3 className="mt-2 font-display text-2xl text-bone">{view.title}</h3><p className="mt-3 text-sm leading-relaxed text-mist">{view.summary}</p>
+      {view.url && <a href={view.url} className="mt-4 inline-block text-sm font-semibold text-gold-bright underline underline-offset-4">Watch and read the research ↗</a>}
   </motion.article>;
 }

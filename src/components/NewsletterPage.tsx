@@ -1,3 +1,5 @@
+import KoreaNoteLink from './KoreaNoteLink';
+
 const username = import.meta.env.VITE_BUTTONDOWN_USERNAME?.trim();
 const signupUrl = username ? `https://buttondown.com/api/emails/embed-subscribe/${encodeURIComponent(username)}` : '';
 
@@ -22,6 +24,7 @@ export default function NewsletterPage() {
             <h1 className="mt-4 max-w-2xl font-display text-6xl leading-[.9] tracking-wide sm:text-7xl">MARKET<br />NOTES</h1>
             <p className="mt-6 max-w-xl font-serif text-2xl italic leading-relaxed text-bone/90">Thoughtful notes on markets, money, and building businesses.</p>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-mist">A readable email digest of research and lessons I’m willing to share as the work develops. Expect useful market observations when there’s something worth saying, with deeper weekly or monthly research as it’s ready.</p>
+            <div className="mt-6"><KoreaNoteLink /></div>
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
               {topics.map(([title, detail], i) => (
                 <article key={title} className="rounded-xl border border-white/10 bg-white/[.025] p-4">

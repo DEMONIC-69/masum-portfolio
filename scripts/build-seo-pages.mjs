@@ -5,8 +5,21 @@ import { createServer } from 'vite';
 const root = process.cwd();
 const template = await readFile(join(root, 'dist', 'index.html'), 'utf8');
 const generatedAt = '2026-11-27';
+const origin = 'https://masumkaji.tech';
+const korea = JSON.parse(await readFile(join(root, 'src/data/koreaNote.json'), 'utf8'));
 
 const pages = [
+  {
+    url: origin + korea.path, title: korea.title + ' | Market Notes by Masum Kaji',
+    description: korea.description, type: 'Article', date: korea.date,
+    image: { url: origin + korea.poster, caption: 'Korea’s 6.16% sell-off, with the Seoul skyline' },
+    video: {
+      '@type': 'VideoObject', name: korea.title, description: korea.description,
+      thumbnailUrl: origin + korea.poster, uploadDate: korea.date + 'T00:00:00+05:30',
+      duration: korea.duration, contentUrl: origin + korea.video, inLanguage: ['hi', 'en', 'ko'],
+      caption: { '@type': 'MediaObject', contentUrl: origin + korea.captions, inLanguage: 'hi-Latn' },
+    },
+  },
   {
     url: 'https://masumkaji.tech/contact/',
     title: 'Contact Masum Kaji | Professional Inquiries & Collaborations',
@@ -61,8 +74,9 @@ function detailTemplate(page) {
     headline: page.title,
     description: page.description,
     url: page.url,
-    datePublished: generatedAt,
-    dateModified: generatedAt,
+    datePublished: page.date ?? generatedAt,
+    dateModified: page.date ?? generatedAt,
+    ...(page.video && { video: page.video }),
     author: { '@type': 'Person', name: 'Kaji Masum Hossen', alternateName: 'Masum Kaji', url: 'https://masumkaji.tech/' },
     publisher: { '@type': 'Person', name: 'Kaji Masum Hossen', url: 'https://masumkaji.tech/' },
     isPartOf: { '@type': 'WebSite', name: 'Masum Kaji', url: 'https://masumkaji.tech/' },
@@ -70,7 +84,11 @@ function detailTemplate(page) {
   });
   const title = escapeHtml(page.title);
   const description = escapeHtml(page.description);
-  return template
+  const socialTemplate = page.video ? template
+    .replace(/(<meta (?:name="twitter:image"|property="og:image") content=")[^"]*/g, (_, prefix) => prefix + page.image.url)
+    .replace(/(<meta (?:name="twitter:image:alt"|property="og:image:alt") content=")[^"]*/g, (_, prefix) => prefix + escapeHtml(page.image.caption))
+    : template;
+  return socialTemplate
     .replace('<head>', '<head>\n    <base href="/" />')
     .replace(/<title>.*?<\/title>/, () => `<title>${title}</title>`)
     .replace(/(<meta (?:name="twitter:title"|property="og:title") content=")[^"]*/g, (_, prefix) => prefix + title)

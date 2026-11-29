@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import KoreaNoteLink from './KoreaNoteLink';
 import { SectionHeading } from './fx';
 
 const username = import.meta.env.VITE_BUTTONDOWN_USERNAME?.trim();
@@ -22,6 +23,7 @@ export default function Newsletter() {
 
       <div className="gutter grid gap-8 lg:grid-cols-[1fr_.9fr] lg:items-start">
         <div className="grid gap-3 sm:grid-cols-2">
+          <div className="sm:col-span-2"><KoreaNoteLink /></div>
           {topics.map((topic, i) => (
             <motion.article key={topic.number} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .5, delay: i * .06 }} className="rounded-xl border border-white/10 bg-white/[.025] p-4 sm:p-5">
               <p className="text-[9px] font-bold tracking-[.24em] text-gold-bright">{topic.number} / FIELD NOTE</p>

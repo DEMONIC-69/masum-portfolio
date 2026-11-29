@@ -1,0 +1,90 @@
+{
+  "path": "/market-notes/korea-sell-off-and-leverage/",
+  "title": "Korea’s 6.16% drop and the cost of leverage",
+  "description": "Why the KOSPI fell 6.16% on November 25, 2026, how two chipmakers shaped the index, and how a 10% stock loss can wipe out 20% of an investor’s equity.",
+  "date": "2026-11-29",
+  "video": "/media/market-notes/korea/korea-and-leverage.mp4",
+  "poster": "/media/market-notes/korea/korea-sell-off.jpg",
+  "captions": "/media/market-notes/korea/hinglish.vtt",
+  "duration": "PT9M46S",
+  "sources": {
+    "close": {
+      "label": "The Korea Times",
+      "url": "https://www.koreatimes.co.kr/economy/20261125/kospi-sinks-6-as-chip-outlook-us-tariff-concerns-weigh"
+    },
+    "anchor": {
+      "label": "The Open Press",
+      "url": "https://theopenpress.in/article/south-korean-anchor-cries-live-kospi-stock-market-crash"
+    },
+    "share": {
+      "label": "Herald Economy",
+      "url": "https://mbiz.heraldcorp.com/article/10950014"
+    },
+    "ai": {
+      "label": "The Korea Herald",
+      "url": "https://www.koreaherald.com/article/10949190"
+    },
+    "debt": {
+      "label": "BigGo Finance, reporting KCMI research",
+      "url": "https://finance.biggo.com/news/aadaa300-9060-4e4e-bc8f-40117ec99936"
+    },
+    "reg": {
+      "label": "Seoul Economic Daily",
+      "url": "https://en.sedaily.com/market/2026/11/08/korea-eases-margin-collateral-rules-to-curb-forced-stock"
+    },
+    "rebound": {
+      "label": "Yonhap",
+      "url": "https://en.yna.co.kr/view/AEN20261127006000320"
+    },
+    "thursday": {
+      "label": "Chosunbiz",
+      "url": "https://biz.chosun.com/en/en-finance/2026/11/27/67KCU3AVMBDLBHJ46THLRHDD4M/"
+    }
+  },
+  "chapters": [
+    {
+      "title": "The broadcast",
+      "start": 0
+    },
+    {
+      "title": "The sell-off",
+      "start": 89.2
+    },
+    {
+      "title": "Semiconductor concentration",
+      "start": 124.134
+    },
+    {
+      "title": "The AI connection",
+      "start": 177.3
+    },
+    {
+      "title": "The leverage math",
+      "start": 235.3
+    },
+    {
+      "title": "The margin call",
+      "start": 297.234
+    },
+    {
+      "title": "The feedback loop",
+      "start": 357.267
+    },
+    {
+      "title": "Measuring the exposure",
+      "start": 396.834
+    },
+    {
+      "title": "The regulatory response",
+      "start": 449.134
+    },
+    {
+      "title": "The rebound",
+      "start": 480.234
+    },
+    {
+      "title": "What to take away",
+      "start": 515.167
+    }
+  ]
+}

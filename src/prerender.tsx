@@ -33,7 +33,7 @@ function PortfolioOverview() {
       </section>
       <section id="journal">
         <h2 className="font-display text-3xl">Market Journal</h2>
-        {marketViews.map(view => <article key={view.date + view.title}><h3>{view.title}</h3><time>{view.date}</time><p>{view.summary}</p></article>)}
+        {marketViews.map(view => <article key={view.date + view.title}><h3>{view.url ? <a href={view.url}>{view.title}</a> : view.title}</h3><time>{view.date}</time><p>{view.summary}</p></article>)}
         <a className="text-gold-bright underline" href="/newsletter/">Get Market Notes</a>
       </section>
       <section id="library">
