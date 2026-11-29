@@ -87,4 +87,4 @@ The Milestones section includes the supplied NISM/SEBI participation certificate
 
 ## Backups
 
-Before customization, the original source and public assets were copied to _local-backups/2026-10-30-before-masum/. That folder is excluded from Git. The original template archive, source photos, portrait assets, and résumé are preserved there and are no longer in the active project or public/assets/.
+Before customization, the original source and public assets were copied to _local-backups/2026-10-30-before-masum/. That folder is excluded from Git. The original template archive, source photos, portrait assets, and resume are preserved there and are no longer in the active project or public/assets/.

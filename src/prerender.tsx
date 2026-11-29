@@ -1,5 +1,5 @@
 import { renderToString } from 'react-dom/server';
-import { currentFocus, libraryItems, marketViews, profile, ventureStudies } from './data/portfolio';
+import { certifications, currentFocus, libraryItems, marketViews, profile, ventureStudies } from './data/portfolio';
 import { detailPageFor } from './detailPages';
 import PortfolioPageLinks from './components/PortfolioPageLinks';
 
@@ -35,6 +35,10 @@ function PortfolioOverview() {
         <h2 className="font-display text-3xl">Market Journal</h2>
         {marketViews.map(view => <article key={view.date + view.title}><h3>{view.url ? <a href={view.url}>{view.title}</a> : view.title}</h3><time>{view.date}</time><p>{view.summary}</p></article>)}
         <a className="text-gold-bright underline" href="/newsletter/">Get Market Notes</a>
+      </section>
+      <section id="moments">
+        <h2 className="font-display text-3xl">Certificates</h2>
+        <ul className="space-y-2">{certifications.map(c => <li key={c.link}><a className="text-gold-bright underline" href={c.link}>{c.issuer} · {c.name}</a></li>)}</ul>
       </section>
       <section id="library">
         <h2 className="font-display text-3xl">Masum’s Archive</h2>

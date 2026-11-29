@@ -41,6 +41,7 @@ const pages = [
   },
   {
     url: 'https://masumkaji.tech/resume/',
+    modified: '2026-11-29',
     title: 'Kaji Masum Hossen Resume | Masum Kaji — Research Analyst',
     description: 'Resume of Kaji Masum Hossen (Masum Kaji): Geography undergraduate, independent market researcher, entrepreneur, creator, and self-taught Python and JavaScript developer.',
     type: 'ProfilePage',
@@ -75,7 +76,7 @@ function detailTemplate(page) {
     description: page.description,
     url: page.url,
     datePublished: page.date ?? generatedAt,
-    dateModified: page.date ?? generatedAt,
+    dateModified: page.modified ?? page.date ?? generatedAt,
     ...(page.video && { video: page.video }),
     author: { '@type': 'Person', name: 'Kaji Masum Hossen', alternateName: 'Masum Kaji', url: 'https://masumkaji.tech/' },
     publisher: { '@type': 'Person', name: 'Kaji Masum Hossen', url: 'https://masumkaji.tech/' },

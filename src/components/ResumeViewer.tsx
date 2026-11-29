@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { education, profile } from '../data/portfolio';
+import { education, financeCertificates, profile } from '../data/portfolio';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 import { EASE, Magnetic, SectionHeading } from './fx';
 
@@ -247,6 +247,14 @@ export function ResumeSheet() {
 
       <section className={sectionClass}>
         <h4 className={headingClass}>Achievements &amp; Certifications</h4>
+        {['365 Financial Analyst', 'NISM • SEBI'].map((issuer) => (
+          <div id={issuer === '365 Financial Analyst' ? 'finance-courses' : 'investor-awareness'} key={issuer} className="mb-5 scroll-mt-6">
+            <h5 className="mb-2 text-sm font-semibold text-bone">{issuer}</h5>
+            <ul className="space-y-2 text-xs leading-relaxed text-mist">{financeCertificates.filter(c => c.issuer === issuer).map(c => (
+              <li key={c.link}><a href={c.link} target="_blank" rel="noreferrer" className="underline decoration-gold/50 underline-offset-4 hover:text-gold-bright">{c.name}</a></li>
+            ))}</ul>
+          </div>
+        ))}
         <ul className="space-y-3">
           <li className="text-xs leading-relaxed text-mist"><span className="font-semibold text-bone">Tradeify Grand Cup:</span> ranked #2,360 worldwide in the $1M competition; $50,000 prop account reached $54,905.36 (+$4,905.36).</li>
           <li className="text-xs leading-relaxed text-mist"><span className="font-semibold text-bone">Atlas Funded:</span> evaluation passed; documented XAUUSD closed-trade profit examples of $1,211, $448, and $232.60.</li>

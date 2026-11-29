@@ -1,5 +1,6 @@
 /** Central portfolio data. Keep entries limited to facts Masum has confirmed. */
 import koreaNote from './koreaNote.json';
+import financeCredentials from './financeCredentials.json';
 
 // The site is served at the custom-domain root, including its nested article routes.
 const publicAsset = (path: string) => `/${path.replace(/^\/+/, '')}`;
@@ -174,16 +175,17 @@ export const achievements: Achievement[] = [
   },
 ];
 export type Certification = { issuer: string; name: string; link: string };
+export const financeCertificates = financeCredentials.map(c => ({
+  issuer: c.issuer,
+  name: `${c.title} — ${c.date} · ${c.cpe === null ? 'Certificate of Participation' : c.cpe + ' CPE credits'}`,
+  link: c.link,
+}));
 export const certifications: Certification[] = [
+  ...financeCertificates,
   {
     issuer: 'NISM • SEBI',
     name: 'National Financial Literacy Quiz 2026 (Online Round) — Participation, Midnapore City College (UG Category)',
     link: publicAsset('certificates/national-financial-literacy-quiz-2026.pdf'),
-  },
-  {
-    issuer: 'NISM • SEBI',
-    name: 'SEBI Investor Awareness Test — Participation, March 26, 2026',
-    link: publicAsset('certificates/sebi-investor-awareness-test-2026.pdf'),
   },
   {
     issuer: 'Mahindra Rise • Breath Beings',
@@ -349,8 +351,10 @@ export const seasons: Season[] = [
   },
 ];
 
-export type TopPick = { label: string; title: string; detail: string; palette: Palette };
+export type TopPick = { label: string; title: string; detail: string; palette: Palette; href?: string };
 export const topPicks: TopPick[] = [
+  { label: '365 Financial Analyst', title: '34.5 CPE credits', detail: 'Five courses in finance, accounting and Excel · November 2026', palette: journeyPalette, href: '/resume/#finance-courses' },
+  { label: 'SEBI / NISM', title: 'Investor awareness', detail: 'Participation certificates from March 2026 and the Level 1 test in November.', palette: journeyPalette, href: '/resume/#investor-awareness' },
   { label: 'BUSINESS BUILT & SOLD', title: 'Siftmirth', detail: '$375 revenue · sold for $1,000', palette: journeyPalette },
   { label: 'TRADEIFY GRAND CUP', title: '#2,360', detail: '$4,905 gain · $1M trading competition', palette: journeyPalette },
   { label: 'CHANNEL BUILT & SOLD', title: 'Monee Forum', detail: '225K+ subscribers · online business education', palette: journeyPalette },

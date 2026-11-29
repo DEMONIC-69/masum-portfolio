@@ -1,5 +1,5 @@
 const pages = [
-  ['Résumé', '/resume/'],
+  ['Resume', '/resume/'],
   ['Market Notes', '/newsletter/'],
   ['Siftmirth', '/ventures/siftmirth/'],
   ['Monee Forum', '/ventures/monee-forum/'],
