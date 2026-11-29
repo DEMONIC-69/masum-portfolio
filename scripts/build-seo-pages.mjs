@@ -39,8 +39,9 @@ const pages = [
   },
   {
     url: 'https://masumkaji.tech/links/',
+    modified: '2026-11-29',
     title: 'Masum Kaji Links | Research Analyst, Markets & TheMasumKaji',
-    description: 'Official links for Masum Kaji and TheMasumKaji: portfolio, Market Notes newsletter, resume, YouTube, Instagram, LinkedIn, and email.',
+    description: 'Find Masum Kaji’s SIP calculator and goal tracker, Weekly Market Question, leverage calculator, Market Notes newsletter, venture studies, and social profiles.',
     type: 'ProfilePage',
     image: { url: 'https://masumkaji.tech/assets/masum-kaji-research-analyst.png', caption: 'Masum Kaji, research analyst, investor, and creator of TheMasumKaji.' },
   },
