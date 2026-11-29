@@ -95,7 +95,6 @@ export default function VisitorCounter() {
       {count && <div className="space-y-1 border-t border-white/10 px-4 py-2.5 text-xs text-mist">
         <p>At midnight (IST) <strong className="text-bone">{count.startingCount.toLocaleString()}</strong></p>
         <p>Visits today <strong className="text-bone">{count.visitsToday.toLocaleString()}</strong></p>
-        <p className="pt-1">Includes the original starting count of {count.initialCount.toLocaleString()}.</p>
       </div>}
     </details>
   );
