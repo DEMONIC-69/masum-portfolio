@@ -3,6 +3,16 @@ const SITE_ORIGINS = new Set([
   'https://www.masumkaji.tech',
 ]);
 
+const INITIAL_COUNT = 413;
+// On days with no visits yet, the current total is still the midnight total.
+const READ_COUNTER = `
+  WITH clock AS (SELECT date('now', '+330 minutes') AS ist_day)
+  SELECT total, COALESCE(tracked_at_midnight, total) AS opening,
+         unixepoch(ist_day, '+1 day', '-330 minutes') - unixepoch('now') AS secondsToReset
+  FROM site_visits CROSS JOIN clock LEFT JOIN visit_day_openings USING (ist_day)
+  WHERE site_visits.id = 1
+`;
+
 function corsHeaders(origin) {
   const headers = new Headers({
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -34,23 +44,26 @@ export default {
       return json({ error: 'Origin not allowed' }, 403, headers);
     }
 
-    if (url.pathname === '/count' && request.method === 'GET') {
-      const row = await env.DB.prepare(
-        'SELECT total FROM site_visits WHERE id = 1',
-      ).first();
-      return json({ total: Number(row?.total ?? 0) }, 200, headers);
+    const visit = url.pathname === '/visit' && request.method === 'POST';
+    if (!visit && !(url.pathname === '/count' && request.method === 'GET')) {
+      return json({ error: 'Not found' }, 404, headers);
     }
 
-    if (url.pathname === '/visit' && request.method === 'POST') {
-      await env.DB.prepare(
-        'INSERT INTO site_visits (id, total) VALUES (1, 1) ON CONFLICT(id) DO UPDATE SET total = total + 1',
-      ).run();
-      const row = await env.DB.prepare(
-        'SELECT total FROM site_visits WHERE id = 1',
-      ).first();
-      return json({ total: Number(row?.total ?? 0) }, 200, headers);
+    const read = env.DB.prepare(READ_COUNTER);
+    let row;
+    if (visit) {
+      const increment = env.DB.prepare('UPDATE site_visits SET total = total + 1 WHERE id = 1');
+      const [, snapshot] = await env.DB.batch([increment, read]);
+      row = snapshot.results[0];
+    } else {
+      row = await read.first();
     }
-
-    return json({ error: 'Not found' }, 404, headers);
+    return json({
+      total: row.total, // Unseeded total used by older versions of the homepage.
+      initialCount: INITIAL_COUNT,
+      startingCount: INITIAL_COUNT + row.opening,
+      visitsToday: row.total - row.opening,
+      secondsToReset: row.secondsToReset,
+    }, 200, headers);
   },
 };
