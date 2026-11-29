@@ -4,9 +4,12 @@ import { projectInvestment, type InvestmentMode, type InvestmentPoint } from './
 const rupees = new Intl.NumberFormat('en-IN', {
   style: 'currency', currency: 'INR', maximumFractionDigits: 0,
 });
-const compactRupees = new Intl.NumberFormat('en-IN', {
-  style: 'currency', currency: 'INR', notation: 'compact', maximumFractionDigits: 1,
-});
+const chartUnits = [[1e12, 'L Cr'], [1e7, 'Cr'], [1e5, 'L'], [1e3, 'K']] as const;
+
+function formatChartRupees(value: number) {
+  const [divisor, suffix] = chartUnits.find(([size]) => value >= size) ?? [1, ''];
+  return '₹' + Math.round(value / divisor * 10) / 10 + suffix;
+}
 const integer = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
 const percentage = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 1 });
 
@@ -132,7 +135,7 @@ function Chart({ points, years }: { points: InvestmentPoint[]; years: number }) 
       </figcaption>
       <div aria-hidden="true" className="grid grid-cols-[minmax(3.75rem,auto)_minmax(0,1fr)] gap-x-2 sm:gap-x-3">
         <div className="relative h-40 text-right text-[10px] tabular-nums text-mist sm:h-48 sm:text-xs">
-          {[4, 3, 2, 1, 0].map(i => <span key={i} style={{ top: (4 - i) * 25 + '%' }} className="absolute right-0 -translate-y-1/2 whitespace-nowrap">{compactRupees.format(step * i)}</span>)}
+          {[4, 3, 2, 1, 0].map(i => <span key={i} style={{ top: (4 - i) * 25 + '%' }} className="absolute right-0 -translate-y-1/2 whitespace-nowrap">{formatChartRupees(step * i)}</span>)}
         </div>
         <div className="relative h-40 border-l border-white/13 sm:h-48">
           {[0, 25, 50, 75, 100].map(y => <div key={y} style={{ top: y + '%' }} className="absolute inset-x-0 border-t border-dashed border-white/13" />)}
