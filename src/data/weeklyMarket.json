@@ -1,0 +1,7 @@
+{
+  "path": "/weekly-market-question/",
+  "title": "Weekly Market Question",
+  "description": "Make your weekly call on the rupee, see how readers voted, and come back for the result from ECB reference rates.",
+  "date": "2026-11-29",
+  "endpoint": "https://masum-portfolio-visitor-counter.masumkaji.workers.dev/market-question"
+}

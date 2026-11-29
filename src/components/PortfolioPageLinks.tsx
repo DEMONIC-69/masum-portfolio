@@ -1,8 +1,10 @@
 import calculator from '../data/investmentCalculator.json';
+import weeklyMarket from '../data/weeklyMarket.json';
 
 const pages = [
   ['Resume', '/resume/'],
   ['Market Notes', '/newsletter/'],
+  [weeklyMarket.title, weeklyMarket.path],
   ['SIP Calculator', calculator.path],
   ['Siftmirth', '/ventures/siftmirth/'],
   ['Monee Forum', '/ventures/monee-forum/'],

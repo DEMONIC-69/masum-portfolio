@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { profile } from '../data/portfolio';
+import weeklyMarket from '../data/weeklyMarket.json';
 
 type LinkCard = {
   label: string;
@@ -11,6 +12,7 @@ type LinkCard = {
 };
 
 const links: LinkCard[] = [
+  { label: weeklyMarket.title, detail: 'Vote on the rupee and return for the result.', href: weeklyMarket.path, icon: 'notes' },
   { label: 'Portfolio', detail: 'Research, ventures, work, and the full story.', href: '/', icon: 'home', primary: true },
   { label: 'Market Notes', detail: 'Subscribe for research, market views, and decision notes.', href: '/newsletter/', icon: 'notes' },
   { label: 'Resume', detail: 'View the public resume and download the PDF.', href: '/resume/', icon: 'resume' },

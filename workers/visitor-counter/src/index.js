@@ -1,3 +1,5 @@
+import { marketQuestion } from './market-question.js';
+
 const SITE_ORIGINS = new Set([
   'https://masumkaji.tech',
   'https://www.masumkaji.tech',
@@ -16,7 +18,7 @@ const READ_COUNTER = `
 function corsHeaders(origin) {
   const headers = new Headers({
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Market-Ballot',
     'Cache-Control': 'no-store',
     'Vary': 'Origin',
   });
@@ -42,6 +44,15 @@ export default {
 
     if (!SITE_ORIGINS.has(origin)) {
       return json({ error: 'Origin not allowed' }, 403, headers);
+    }
+
+    if (url.pathname === '/market-question' || url.pathname === '/market-question/vote') {
+      try {
+        const [body, status] = await marketQuestion(request, env);
+        return json(body, status, headers);
+      } catch {
+        return json({ error: 'Voting service is temporarily unavailable.' }, 503, headers);
+      }
     }
 
     const visit = url.pathname === '/visit' && request.method === 'POST';

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { marketViews, type MarketView } from '../data/portfolio';
+import weeklyMarket from '../data/weeklyMarket.json';
 import { EASE, SectionHeading } from './fx';
 
 const filters = ['All', 'Daily', 'Weekly', 'Monthly'] as const;
@@ -11,6 +12,7 @@ export default function OpenJournal() {
 
   return <>
     <SectionHeading kicker="Research notes · updated as views develop" title="Market Journal" aside={<p className="max-w-sm text-sm leading-relaxed text-mist">Daily, weekly, and monthly perspectives on markets. Each view can include a thesis, evidence, scenarios, risks, and source links.</p>} />
+    <div className="gutter mb-6"><a href={weeklyMarket.path} className="inline-flex min-h-11 items-center rounded-lg border border-gold/40 bg-gold/10 px-4 text-sm font-semibold text-gold-bright hover:border-gold-bright">Vote on the Weekly Market Question →</a></div>
     {marketViews.length > 0 && <div className="gutter mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter market views by timeframe">
       {filters.map((item) => <button key={item} type="button" onClick={() => setFilter(item)} aria-pressed={filter === item} className={`rounded-full border px-4 py-2 text-xs uppercase tracking-[.16em] transition ${filter === item ? 'border-gold/70 bg-gold/10 text-gold-bright' : 'border-white/10 text-mist hover:border-white/25 hover:text-bone'}`}>{item}</button>)}
     </div>}

@@ -4,6 +4,9 @@
   "main": "src/index.js",
   "compatibility_date": "2026-11-28",
   "workers_dev": true,
+  "ratelimits": [
+    { "name": "MARKET_VOTE_LIMIT", "namespace_id": "261129", "simple": { "limit": 30, "period": 60 } }
+  ],
   "observability": {
     "enabled": true
   },

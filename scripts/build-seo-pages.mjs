@@ -9,8 +9,13 @@ const origin = 'https://masumkaji.tech';
 const korea = JSON.parse(await readFile(join(root, 'src/data/koreaNote.json'), 'utf8'));
 
 const calculator = JSON.parse(await readFile(join(root, 'src/data/investmentCalculator.json'), 'utf8'));
+const weeklyMarket = JSON.parse(await readFile(join(root, 'src/data/weeklyMarket.json'), 'utf8'));
 
 const pages = [
+  {
+    url: origin + weeklyMarket.path, title: weeklyMarket.title + ' | Market Notes by Masum Kaji',
+    description: weeklyMarket.description, type: 'WebPage', date: weeklyMarket.date,
+  },
   {
     url: origin + calculator.path, title: calculator.title + ' | Masum Kaji',
     description: calculator.description, type: 'WebPage', date: calculator.date,
