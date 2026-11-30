@@ -59,6 +59,14 @@ export default function AboutPage() {
           </div>
         </nav>
 
+        <nav aria-label="Breadcrumb" className="pt-5 text-xs text-smoke">
+          <ol className="flex items-center gap-2">
+            <li><a href="/" className="underline decoration-white/20 underline-offset-4 transition hover:text-gold-bright">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-mist">About Masum Kaji</li>
+          </ol>
+        </nav>
+
         <header className="grid gap-8 border-b border-white/10 py-10 sm:py-16 lg:grid-cols-[1.2fr_.8fr] lg:items-center lg:gap-14">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[.3em] text-gold-bright">About · TheMasumKaji</p>

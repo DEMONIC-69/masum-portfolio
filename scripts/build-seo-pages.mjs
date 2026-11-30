@@ -4,7 +4,6 @@ import { createServer } from 'vite';
 
 const root = process.cwd();
 const template = await readFile(join(root, 'dist', 'index.html'), 'utf8');
-const generatedAt = '2026-11-27';
 const origin = 'https://masumkaji.tech';
 const korea = JSON.parse(await readFile(join(root, 'src/data/koreaNote.json'), 'utf8'));
 
@@ -40,10 +39,25 @@ const pages = [
   {
     url: 'https://masumkaji.tech/about/',
     modified: '2026-11-30',
-    title: 'About Masum Kaji | Student, Creator & Digital Builder',
-    description: 'Learn about Masum Kaji: a Geography student, digital creator and entrepreneur with experience building online audiences and ventures, now developing skills in financial markets and equity research.',
+    title: 'About Masum Kaji | Creator & Emerging Financial Researcher',
+    description: 'About Masum Kaji, a Geography student and digital creator who has built online ventures and communities and is developing skills in financial markets and equity research.',
     type: 'ProfilePage',
     image: { url: 'https://masumkaji.tech/assets/masum-kaji-research-analyst.png', caption: 'Masum Kaji, student, digital creator, and emerging financial researcher.' },
+    socialImage: 'https://masumkaji.tech/assets/og-image.jpg?v=20261130',
+    mainEntity: {
+      '@id': 'https://masumkaji.tech/#person',
+      '@type': 'Person',
+      name: 'Kaji Masum Hossen',
+      alternateName: 'Masum Kaji',
+      url: origin,
+      image: 'https://masumkaji.tech/assets/masum-kaji-research-analyst.png',
+      sameAs: [
+        'https://www.linkedin.com/in/masum-kaji-543a38266/',
+        'https://www.youtube.com/channel/UChOJVfuLnNokDaqri_BbqSQ',
+        'https://www.instagram.com/themasumkaji/',
+      ],
+      description: 'Geography undergraduate and digital creator with experience building online audiences, ventures, and communities; currently developing skills in financial markets and equity research.',
+    },
   },
   {
     url: 'https://masumkaji.tech/links/',
@@ -92,12 +106,13 @@ function detailTemplate(page) {
   const schema = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': page.type,
-    headline: page.title,
+    name: page.title,
     description: page.description,
     url: page.url,
-    datePublished: page.date ?? generatedAt,
-    dateModified: page.modified ?? page.date ?? generatedAt,
+    ...(page.date && { datePublished: page.date }),
+    ...(page.modified && { dateModified: page.modified }),
     ...(page.video && { video: page.video }),
+    ...(page.mainEntity && { mainEntity: page.mainEntity }),
     author: { '@type': 'Person', name: 'Kaji Masum Hossen', alternateName: 'Masum Kaji', url: 'https://masumkaji.tech/' },
     publisher: { '@type': 'Person', name: 'Kaji Masum Hossen', url: 'https://masumkaji.tech/' },
     isPartOf: { '@type': 'WebSite', name: 'Masum Kaji', url: 'https://masumkaji.tech/' },
@@ -105,9 +120,10 @@ function detailTemplate(page) {
   });
   const title = escapeHtml(page.title);
   const description = escapeHtml(page.description);
-  const socialTemplate = page.video ? template
-    .replace(/(<meta (?:name="twitter:image"|property="og:image") content=")[^"]*/g, (_, prefix) => prefix + page.image.url)
-    .replace(/(<meta (?:name="twitter:image:alt"|property="og:image:alt") content=")[^"]*/g, (_, prefix) => prefix + escapeHtml(page.image.caption))
+  const socialImage = page.socialImage ?? page.image?.url;
+  const socialTemplate = socialImage ? template
+    .replace(/(<meta (?:name="twitter:image"|property="og:image") content=")[^"]*/g, (_, prefix) => prefix + socialImage)
+    .replace(/(<meta (?:name="twitter:image:alt"|property="og:image:alt") content=")[^"]*/g, (_, prefix) => prefix + escapeHtml(page.image?.caption ?? page.title))
     : template;
   return socialTemplate
     .replace('<head>', '<head>\n    <base href="/" />')
@@ -115,6 +131,7 @@ function detailTemplate(page) {
     .replace(/(<meta (?:name="twitter:title"|property="og:title") content=")[^"]*/g, (_, prefix) => prefix + title)
     .replace(/(<meta (?:name="(?:twitter:)?description"|property="og:description") content=")[^"]*/g, (_, prefix) => prefix + description)
     .replace(/(<link rel="canonical" href="|<meta property="og:url" content=")[^"]*/g, (_, prefix) => prefix + page.url)
+    .replace(/(<meta property="og:type" content=")[^"]*/g, (_, prefix) => prefix + (page.type === 'Article' ? 'article' : 'website'))
     .replace(/<link rel="preload" as="image"[^>]+>/, '')
     .replace(/(<script type="application\/ld\+json">)[\s\S]*?<\/script>/, (_, opening) => opening + schema + '</script>');
 }
