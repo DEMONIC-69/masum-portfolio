@@ -2,6 +2,37 @@ import { motion } from 'framer-motion';
 import { profile, seasons } from '../data/portfolio';
 import { EASE, SectionHeading, Tilt } from './fx';
 
+const aboutFaq = [
+  {
+    question: 'What do you do at 20, and how do you earn a living?',
+    answer: 'I am a B.Sc. Geography student building my knowledge of financial markets, equity research, valuation, business, and entrepreneurship. I have earned occasional, variable income through digital ventures I built and sold, as well as trading activity, but I am not currently earning a consistent regular income. My focus is learning, building useful skills, and developing my next project.',
+  },
+  {
+    question: 'What are you studying right now?',
+    answer: 'Alongside my Geography degree, I study financial markets, company research, valuation, and market analysis through independent study and structured courses. I am preparing for the CFA program, completing finance coursework, and learning equity research through The Valuation School’s Equity Research Cohort.',
+  },
+  {
+    question: 'What businesses and projects have you built?',
+    answer: 'I built and sold Monee Forum, a YouTube channel that grew to more than 225,000 subscribers, and Siftmirth, a personalized gifting business. I also built WiFixcastle University, an online education project, and have worked on other digital media and business ideas. These projects taught me about content, distribution, audience needs, operations, and testing business models.',
+  },
+  {
+    question: 'How much experience do you have creating content?',
+    answer: 'I have more than seven years of experience building digital content and audiences. Across projects, I have reported roughly 300,000 subscribers and around 100,000 social followers, and earned a YouTube Silver Play Button. Those figures describe my creator work; they are not years of professional finance experience.',
+  },
+  {
+    question: 'Have you managed online communities?',
+    answer: 'Yes. I have built and managed Discord communities, including one that reached approximately 8,000 members. My experience includes community setup, growth, engagement, and helping members connect around shared interests.',
+  },
+  {
+    question: 'What kind of work or collaboration are you open to?',
+    answer: 'I am open to thoughtful collaborations involving content strategy, audience development, digital communities, business research, and early-stage digital projects. I bring a builder’s perspective and an analytical mindset, while continuing to develop my finance and research skills.',
+  },
+  {
+    question: 'What do you hope to find in a community?',
+    answer: 'I value communities where I can build practical business, finance, and communication skills, meet thoughtful entrepreneurs and collaborators, and contribute what I have learned from building digital projects. I want to learn, contribute, and turn good ideas into useful work.',
+  },
+];
+
 export default function About() {
   return (
     <>
@@ -78,6 +109,26 @@ export default function About() {
               ))}
             </div>
           </div>}
+        </div>
+      </div>
+      <div className="gutter mt-20">
+        <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-gold-bright">Quick questions</p>
+            <h3 className="mt-2 font-display text-2xl text-bone sm:text-3xl">A little more about me</h3>
+          </div>
+          <p className="max-w-lg text-sm leading-relaxed text-mist">A straightforward snapshot of what I’m learning, what I’ve built, and where I’m headed.</p>
+        </div>
+        <div className="grid gap-3 lg:grid-cols-2">
+          {aboutFaq.map((item, index) => (
+            <details key={item.question} open={index === 0} className="group rounded-2xl border border-white/10 bg-[#101113] p-5 transition-colors open:border-gold/40 sm:p-6">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-left [&::-webkit-details-marker]:hidden">
+                <span className="font-semibold leading-relaxed text-bone">{item.question}</span>
+                <span aria-hidden="true" className="mt-0.5 shrink-0 font-light text-gold-bright transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-4 border-t border-white/10 pt-4 text-sm leading-7 text-mist">{item.answer}</p>
+            </details>
+          ))}
         </div>
       </div>
     </>

@@ -15,7 +15,7 @@ export const profile = {
   role: 'RESEARCH ANALYST • BUSINESS STRATEGIST • FINANCE SPECIALIST',
   tagline: ['RESEARCH ANALYST', 'BUSINESS STRATEGIST', 'FINANCE SPECIALIST'],
   intro: 'I’m a research analyst focused on capital allocation across global assets. I’m also interested in business strategy and how financial education can help young people make more informed decisions.',
-  about: 'I want to inspire young people to build better lives through education in money, business, markets, and personal finance. My interests also span human behavior, psychology, content creation, leadership, equity research, investing, coding, and editing.',
+  about: 'I started by building digital content, audiences, and online ventures. Now, alongside my Geography degree, I’m developing my understanding of financial markets, equity research, valuation, and business. TheMasumKaji is where I document that learning and share the projects, questions, and ideas shaping my next chapter.',
   fullStory: 'My journey has moved across content creation, coding, entrepreneurship, and markets. I grew Monee Forum to 225K+ subscribers before selling the channel, and built and sold Siftmirth, a personalized gift company. I taught myself Python and JavaScript while creating Discord bots, and I’m now studying Geography at Midnapore City College. Today, I’m developing my research practice around global assets and commodities and documenting the process through TheMasumKaji. Long term, I hope to build a company that creates meaningful work and practical support for people with limited opportunities.',
   location: undefined as string | undefined,
   email: 'masumkaji07@gmail.com',
