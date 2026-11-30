@@ -54,6 +54,7 @@ const groups: LinkGroup[] = [
     id: 'portfolio', title: 'Portfolio & ventures', shortcut: 'Portfolio',
     links: [
       { label: 'Portfolio', detail: 'Explore my research, work and background.', href: '/', icon: 'home' },
+      { label: 'About Masum', detail: 'Read my detailed background and answers to common questions.', href: '/about/', icon: 'resume' },
       { label: 'Resume', detail: 'View my experience or download the PDF.', href: '/resume/', icon: 'resume' },
       ...ventureStudies.map(study => ({ label: study.name, detail: study.summary, href: study.url, icon: 'venture' as const })),
     ],

@@ -109,6 +109,9 @@ export default function About() {
               ))}
             </div>
           </div>}
+          <a href="/about/" className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full border border-gold/40 px-4 py-2.5 text-xs font-semibold text-gold-bright transition hover:border-gold-bright hover:text-bone focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-bright">
+            Read my detailed About page <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
       <div className="gutter mt-20">

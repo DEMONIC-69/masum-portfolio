@@ -38,6 +38,14 @@ const pages = [
     type: 'ContactPage',
   },
   {
+    url: 'https://masumkaji.tech/about/',
+    modified: '2026-11-30',
+    title: 'About Masum Kaji | Student, Creator & Digital Builder',
+    description: 'Learn about Masum Kaji: a Geography student, digital creator and entrepreneur with experience building online audiences and ventures, now developing skills in financial markets and equity research.',
+    type: 'ProfilePage',
+    image: { url: 'https://masumkaji.tech/assets/masum-kaji-research-analyst.png', caption: 'Masum Kaji, student, digital creator, and emerging financial researcher.' },
+  },
+  {
     url: 'https://masumkaji.tech/links/',
     modified: '2026-11-29',
     title: 'Masum Kaji Links | Research Analyst, Markets & TheMasumKaji',

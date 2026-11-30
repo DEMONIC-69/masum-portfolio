@@ -9,6 +9,7 @@ import LinksPage from './components/LinksPage';
 import NewsletterPage from './components/NewsletterPage';
 import ResumePage from './components/ResumePage';
 import StoryPage from './components/StoryPage';
+import AboutPage from './components/AboutPage';
 
 export function detailPageFor(pathname: string) {
   const path = pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '');
@@ -16,6 +17,7 @@ export function detailPageFor(pathname: string) {
     case koreaNote.path.slice(0, -1): return <KoreaResearch />;
     case calculator.path.slice(0, -1): return <InvestmentCalculator />;
     case weeklyMarket.path.slice(0, -1): return <WeeklyMarketQuestion />;
+    case '/about': return <AboutPage />;
     case '/resume': return <ResumePage />;
     case '/newsletter': return <NewsletterPage />;
     case '/links': return <LinksPage />;
