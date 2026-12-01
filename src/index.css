@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@source not "../public/ventures/maxplay";
 
 @theme {
   --color-ink: #090a0c;
