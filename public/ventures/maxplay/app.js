@@ -1,13 +1,13 @@
 (() => {
   'use strict';
-  const { asset, path, matchTitle, stationArt, cinematicHero, gamePicker, mountHero, mountPicker } =
+  const { asset, path, stationArt, stationExperience, mountStations } =
     window.Maxplay;
   const games = [
     {
       id: 'ps5',
       name: 'PS5 Gaming',
       category: 'Console',
-      copy: 'Pick a side in FIFA, step into the WWE ring, or explore the streets of GTA.',
+      copy: 'Take a seat at a PS5 station and choose from the venue’s game library.',
       prices: { 30: 75, 60: 140 },
       resources: ['PS5 A'],
     },
@@ -133,10 +133,9 @@
   }
   function home() {
     return (
-      cinematicHero() +
-      gamePicker('lineup') +
+      stationExperience(games, money) +
       `<section class="afterPlay"><div class="bound">
-      <a class="featureTile" href="${path('offers')}"><img src="${asset('media/rally.webp')}" alt="" loading="lazy"><div><p class="kicker">WEEKDAYS · UNTIL 5 PM</p><h2>30% OFF.</h2><p>See Happy Hours &amp; prices ${arrow}</p></div></a>
+      <a class="featureTile" href="${path('offers')}"><img src="${asset('media/station-racing.webp')}" alt="" loading="lazy"><div><p class="kicker">WEEKDAYS · UNTIL 5 PM</p><h2>30% OFF.</h2><p>See Happy Hours &amp; prices ${arrow}</p></div></a>
       <a class="featureTile" ${ext} href="${wa('Hi MAXPLAY! I’d like to ask about a group session or birthday booking.')}"><img src="${asset('media/social.webp')}" alt="" loading="lazy"><div><p class="kicker">BIRTHDAYS &amp; GROUPS</p><h2>BRING YOUR CREW.</h2><p>Ask on WhatsApp ${arrow}</p></div></a>
       </div></section>` +
       locationStrip()
@@ -144,15 +143,14 @@
   }
   function catalog() {
     return (
-      `<div class="bound gameCrumb">${crumb('All games')}</div>` +
-      gamePicker('lineup', true) +
+      stationExperience(games, money) +
       locationStrip()
     );
   }
   function offers() {
     return (
       page(
-        `${crumb('Happy Hours')}<h1 class="pageTitle">Happy Hours.</h1><section class="posterOffer"><div class="micro">${offerTiming()}</div><h2 class="sectionTitle">30% off all games.</h2><p>Monday to Friday up to 5 PM. Walk in for the offer. Check with MAXPLAY for advance reservations that fall during Happy Hours.</p><a class="pill" href="/ventures/maxplay/games/">Explore games ${arrow}</a></section><h2 class="subHead">Standard leaflet prices</h2><table class="priceTable"><thead><tr><th>Experience</th><th>30 minutes</th><th>1 hour</th></tr></thead><tbody>${games.map((g) => `<tr><td><a href="${path('book/' + g.id)}">${g.name}</a></td><td>${g.prices[30] ? money(g.prices[30]) + (g.per ? ' / person' : '') : 'Unlisted'}</td><td>${money(g.prices[60])}${g.per ? ' / person' : ''}</td></tr>`).join('')}</tbody></table><p class="help">The printed offer lists a minimum 50% advance for pre-booking.</p>`,
+        `${crumb('Happy Hours')}<h1 class="pageTitle">Happy Hours.</h1><section class="posterOffer"><div class="micro">${offerTiming()}</div><h2 class="sectionTitle">30% off all games.</h2><p>Monday to Friday up to 5 PM. Walk in for the offer. Check with MAXPLAY for advance reservations that fall during Happy Hours.</p><a class="pill" href="/ventures/maxplay/games/">Browse stations ${arrow}</a></section><h2 class="subHead">Standard leaflet prices</h2><table class="priceTable"><thead><tr><th>Experience</th><th>30 minutes</th><th>1 hour</th></tr></thead><tbody>${games.map((g) => `<tr><td><a href="${path('book/' + g.id)}">${g.name}</a></td><td>${g.prices[30] ? money(g.prices[30]) + (g.per ? ' / person' : '') : 'Unlisted'}</td><td>${money(g.prices[60])}${g.per ? ' / person' : ''}</td></tr>`).join('')}</tbody></table><p class="help">The printed offer lists a minimum 50% advance for pre-booking.</p>`,
       ) + locationStrip()
     );
   }
@@ -163,7 +161,7 @@
   }
   function links() {
     const links = [
-      ['book', 'All games & booking', '/ventures/maxplay/games/'],
+      ['book', 'Stations & booking', '/ventures/maxplay/games/'],
       ['offers', 'Happy Hours & prices', '/ventures/maxplay/offers/'],
       ['map', 'Locate us on the map', '/ventures/maxplay/visit/'],
       ['chat', 'WhatsApp MAXPLAY', wa('Hi MAXPLAY! I’d like to ask about a gaming session.')],
@@ -237,10 +235,11 @@
     deskDate = firstDate(),
     deskNotice = '';
   function choose(g) {
+    const duration = Number(new URLSearchParams(location.search).get('duration'));
     booking = {
       game: g.id,
       date: firstDate(),
-      duration: 60,
+      duration: Object.hasOwn(g.prices, duration) ? duration : 60,
       count: g.per ? 2 : 1,
       start: 900,
     };
@@ -252,7 +251,6 @@
     }
   }
   function bookingPanel(g) {
-    const sample = matchTitle(g.id, new URLSearchParams(location.search).get('title'));
     if (done) {
       return `<div class="note good" role="status"><strong>Demo booking confirmed</strong></div><h2>${g.name}</h2><p>${dayName(done.date)} · ${time(done.start)}–${time(done.start + done.duration)}</p><div class="summary"><div class="pair"><span>Simulated advance</span><b>${money(done.paid)}</b></div><div class="pair"><span>Balance at the counter</span><b>${money(done.total - done.paid)}</b></div></div><p class="help">Saved to this browser’s demo schedule. For a real reservation, contact MAXPLAY.</p><div class="ctaStack"><a href="/ventures/maxplay/desk/?date=${done.date}" class="pillDark">View front desk ↗</a><button class="outline" data-again>Try another time</button></div>`;
     }
@@ -261,8 +259,8 @@
       total = g.prices[b.duration] * b.count,
       advance = total / 2,
       weekday = ![0, 6].includes(new Date(b.date + 'T12:00:00Z').getUTCDay());
-    const ask = `Hi MAXPLAY! Is ${g.name}${sample ? ' (' + sample.title + ')' : ''} available on ${dayName(b.date)} ${b.date.slice(0, 4)}${b.start !== null ? ' at ' + time(b.start) : ''} for ${b.duration} minutes${g.per ? ' for ' + b.count + ' players' : ''}? Please confirm the price and advance.`;
-    return `<h2>Choose a slot</h2>${sample ? '<p class="bookingGame">Sample title · ' + sample.title + '</p>' : ''}<p class="help">Sample availability in Midnapore time (IST).</p><div class="fieldrow"><label><span class="label">Date</span><input class="control" type="date" id="bookingDate" min="${today()}" max="${datePlus(today(), 90)}" value="${b.date}"></label>${g.per ? `<label><span class="label">Players</span><select class="control" id="players">${[1, 2, 3, 4].map((n) => `<option value="${n}" ${n === b.count ? 'selected' : ''}>${n}</option>`).join('')}</select></label>` : ''}</div>
+    const ask = `Hi MAXPLAY! Is ${g.name} available on ${dayName(b.date)} ${b.date.slice(0, 4)}${b.start !== null ? ' at ' + time(b.start) : ''} for ${b.duration} minutes${g.per ? ' for ' + b.count + ' players' : ''}? Please confirm the price and advance.`;
+    return `<h2>Choose a slot</h2><p class="help">Sample availability in Midnapore time (IST).</p><div class="fieldrow"><label><span class="label">Date</span><input class="control" type="date" id="bookingDate" min="${today()}" max="${datePlus(today(), 90)}" value="${b.date}"></label>${g.per ? `<label><span class="label">Players</span><select class="control" id="players">${[1, 2, 3, 4].map((n) => `<option value="${n}" ${n === b.count ? 'selected' : ''}>${n}</option>`).join('')}</select></label>` : ''}</div>
  <fieldset><legend>Session length</legend><div class="options">${Object.keys(g.prices)
    .map(
      (d) =>
@@ -277,7 +275,7 @@
   }
   function book(g) {
     return page(
-      `${crumb(`<a href="/ventures/maxplay/games/">All games</a> &nbsp;/&nbsp; Booking`)}<h1 class="pageTitle">${g.name}</h1><div class="bookinggrid"><div><div class="bookingArt"><img src="${asset(stationArt[g.id])}" alt="" fetchpriority="high"></div><div class="bookingInfo"><h2>${rateLine(g)}</h2><p>${g.copy}</p><p><a class="uLink" href="/ventures/maxplay/offers/">All prices & Happy Hours ↗</a></p></div></div><section id="bookingPanel" class="panel">${bookingPanel(g)}</section></div>`,
+      `${crumb(`<a href="/ventures/maxplay/games/">Stations</a> &nbsp;/&nbsp; Booking`)}<h1 class="pageTitle">${g.name}</h1><div class="bookinggrid"><div><div class="bookingArt"><img src="${asset(stationArt[g.id])}" alt="" fetchpriority="high"></div><div class="bookingInfo"><h2>${rateLine(g)}</h2><p>${g.copy}</p><p><a class="uLink" href="/ventures/maxplay/offers/">All prices & Happy Hours ↗</a></p></div></div><section id="bookingPanel" class="panel">${bookingPanel(g)}</section></div>`,
     );
   }
   function updatePanel(focus = '') {
@@ -411,7 +409,7 @@
   function route() {
     const [view, id] = location.pathname.slice(path().length).split('/');
     const pages = {
-      games: [catalog, 'All games'],
+      games: [catalog, 'Book a station'],
       offers: [offers, 'Happy Hours'],
       visit: [visit, 'Locate us'],
       links: [links, 'All links'],
@@ -445,8 +443,7 @@
     } else {
       main.innerHTML = home();
     }
-    mountHero();
-    mountPicker(games, money);
+    mountStations(games, money);
   }
   window.addEventListener('storage', (event) => {
     if (event.key !== storeKey) return;

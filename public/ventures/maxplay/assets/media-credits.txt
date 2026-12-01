@@ -1,5 +1,14 @@
 MAXPLAY pitch preview — image and footage credits
 
+- PS5 Controller, Taohid Animation, CC BY 4.0. Segmented version by the DualSense Diagnostic Workbench project. Placement and lighting adapted for MAXPLAY.
+  https://sketchfab.com/3d-models/ps5-controller-b7bb9c5102a04cb0b1966c6d02bad7d6
+  https://github.com/kylemath/dualsense-diagnostic-workbench
+  https://creativecommons.org/licenses/by/4.0/
+- PlayStation 5 Digital Edition, DatSketch. Original model used with studio lighting. CC BY-ND 4.0 as listed by Sketchfab.
+  https://sketchfab.com/3d-models/playstation-5-digital-edition-ea891a5332934095a5c6407b3b14b296
+  https://creativecommons.org/licenses/by-nd/4.0/
+- The VR, racing, and table station scenes are illustrative equipment models made for this preview.
+
 The visuals illustrate the experiences. The videos were filmed independently of MAXPLAY.
 - Gaming footage: Group of friends having fun playing together online, Mixkit Free License.
   https://mixkit.co/free-stock-video/group-of-friends-having-fun-playing-together-online-43524/
