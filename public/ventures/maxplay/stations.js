@@ -126,7 +126,7 @@
       if (Math.abs(dx) > 45 && Math.abs(dx) > 1.4 * Math.abs(dy)) select(selected - Math.sign(dx));
     });
 
-    import(path() + 'station-scene.js').then(({ mountScene }) => {
+    import(path() + 'station-scene.js?v=2').then(({ mountScene }) => {
       studio = mountScene(stage, asset);
       const { id } = stations[selected];
       studio.select(id, displays[id].tint);

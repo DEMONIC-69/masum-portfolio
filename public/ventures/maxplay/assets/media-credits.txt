@@ -1,6 +1,6 @@
 MAXPLAY pitch preview — image and footage credits
 
-- PS5 Controller, Taohid Animation, CC BY 4.0. Segmented version by the DualSense Diagnostic Workbench project. Placement and lighting adapted for MAXPLAY.
+- PS5 Controller, Taohid Animation, CC BY 4.0. Segmented version by the DualSense Diagnostic Workbench project. Compressed for the web and rendered for MAXPLAY.
   https://sketchfab.com/3d-models/ps5-controller-b7bb9c5102a04cb0b1966c6d02bad7d6
   https://github.com/kylemath/dualsense-diagnostic-workbench
   https://creativecommons.org/licenses/by/4.0/

@@ -5,6 +5,7 @@ import {
   SphereGeometry, TorusGeometry, Vector3, WebGLRenderer,
   GLTFLoader, RoomEnvironment, RoundedBoxGeometry,
 } from './assets/three-studio.min.js';
+import { MeshoptDecoder } from './assets/meshopt-decoder.js';
 
 const standard = (color, roughness, metalness = 0) =>
   new MeshStandardMaterial({ color, roughness, metalness });
@@ -265,7 +266,7 @@ export function mountScene(container, asset) {
 
   const rig = new Group();
   scene.add(rig);
-  const loader = new GLTFLoader();
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const objects = new Map();
   const loads = new Map();
   const load = (file) => {
@@ -276,7 +277,10 @@ export function mountScene(container, asset) {
     if (objects.has(id)) return objects.get(id);
     const group = new Group();
     if (id === 'ps5') {
-      const [consoleModel, controller] = await Promise.all([load('ps5/scene.gltf'), load('dualsense.glb')]);
+      const [consoleModel, controller] = await Promise.all([
+        load('ps5/scene.gltf'),
+        load('dualsense-optimized.glb'),
+      ]);
       const console = consoleModel.scene.clone(true);
       console.rotation.y = -0.28;
       place(group, console, 2.85, 0.48, 0, -0.32);
