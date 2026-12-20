@@ -42,9 +42,14 @@ function PortfolioOverview() {
       </section>
       <section id="library">
         <h2 className="font-display text-3xl">Masum’s Archive</h2>
-        <ul className="space-y-2">{libraryItems.map(item => <li key={item.title}>
+        <ul className="space-y-2">{libraryItems.filter(item => item.kind !== 'Quote').map(item => <li key={item.title}>
           {item.url ? <a href={item.url} className="text-gold-bright underline">{item.title}</a> : item.title}
         </li>)}</ul>
+        <h3 className="mt-6 font-display text-2xl">Quotes and reflections</h3>
+        {libraryItems.filter(item => item.kind === 'Quote').map(item => <article key={item.title}>
+          <h4 className="font-semibold">{item.title}</h4>
+          <blockquote>{item.description}</blockquote>
+        </article>)}
       </section>
     </main>
   );

@@ -1,6 +1,7 @@
 /** Central portfolio data. Keep entries limited to facts Masum has confirmed. */
 import koreaNote from './koreaNote.json';
 import financeCredentials from './financeCredentials.json';
+import { reflectionQuotes } from './quotes';
 
 // The site is served at the custom-domain root, including its nested article routes.
 const publicAsset = (path: string) => `/${path.replace(/^\/+/, '')}`;
@@ -100,10 +101,15 @@ export type LibraryItem = {
   description: string;
   tags: string[];
   url?: string;
+  collection?: string;
 };
 // Add selected items and point url to a file in public/library/ or a trusted external source.
 export const libraryItems: LibraryItem[] = [
   { kind: 'Quote', title: 'A personal reminder', creator: 'Personal maxim', description: 'Always trust your instincts; they are never wrong.', tags: ['Reflection', 'Personal principle'] },
+  ...reflectionQuotes.map((quote): LibraryItem => ({
+    kind: 'Quote', title: quote.title, description: quote.text,
+    collection: quote.collection, tags: ['Reflection'],
+  })),
   { kind: 'Book', title: 'Don’t Believe Everything You Think', creator: 'Joseph Nguyen · Authors Equity / Simon & Schuster', description: 'A book about overthinking, the role of thought in emotional suffering, and finding more space between thoughts. Added as a selected read; this listing does not imply I have finished it.', tags: ['Reading list', 'Psychology', 'Mindset'], url: 'https://www.simonandschuster.com/books/Dont-Believe-Everything-You-Think-%28Expanded-Edition%29/Joseph-Nguyen/Books-By-Joseph-Nguyen/9798893310153' },
   { kind: 'Book', title: 'Atomic Habits', creator: 'James Clear · Avery / Penguin Random House', description: 'A practical guide to building helpful habits and changing behavior through small, repeatable improvements. Added as a selected read; this listing does not imply I have finished it.', tags: ['Reading list', 'Habits', 'Personal growth'], url: 'https://jamesclear.com/atomic-habits' },
   { kind: 'Resource', title: 'World Monitor', creator: 'World Monitor · official dashboard', description: 'An interactive global intelligence dashboard bringing together attributed news and open-source intelligence feeds with map layers for geopolitics, markets, shipping, aviation, and cyber. Useful for exploring the broader context behind market moves; confirm important information with primary sources.', tags: ['Global context', 'Geopolitics', 'Markets'], url: 'https://www.worldmonitor.app/dashboard' },
