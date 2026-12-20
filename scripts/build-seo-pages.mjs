@@ -12,6 +12,12 @@ const weeklyMarket = JSON.parse(await readFile(join(root, 'src/data/weeklyMarket
 
 const pages = [
   {
+    url: 'https://masumkaji.tech/market-sentiment/',
+    title: 'Live Markets Sentiment | Gold, Nasdaq, Bitcoin & Nifty | Masum Kaji',
+    description: 'Explore price-based market sentiment for XAUUSD, Nasdaq, BTCUSD, Nifty and more across intraday, daily, weekly and monthly timeframes.',
+    type: 'WebPage',
+  },
+  {
     url: origin + weeklyMarket.path, title: weeklyMarket.title + ' | Market Notes by Masum Kaji',
     description: weeklyMarket.description, type: 'WebPage', date: weeklyMarket.date,
   },

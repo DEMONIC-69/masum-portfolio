@@ -2,6 +2,7 @@ import calculator from '../data/investmentCalculator.json';
 import weeklyMarket from '../data/weeklyMarket.json';
 
 const pages = [
+  ['Live Markets Sentiment', '/market-sentiment/'],
   ['About Masum', '/about/'],
   ['Resume', '/resume/'],
   ['Market Notes', '/newsletter/'],

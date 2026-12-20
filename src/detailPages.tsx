@@ -1,3 +1,4 @@
+import MarketSentiment from './components/MarketSentiment';
 import ContactPage from './components/ContactPage';
 import InvestmentCalculator from './components/InvestmentCalculator';
 import calculator from './data/investmentCalculator.json';
@@ -17,6 +18,7 @@ export function detailPageFor(pathname: string) {
     case koreaNote.path.slice(0, -1): return <KoreaResearch />;
     case calculator.path.slice(0, -1): return <InvestmentCalculator />;
     case weeklyMarket.path.slice(0, -1): return <WeeklyMarketQuestion />;
+    case '/market-sentiment': return <MarketSentiment />;
     case '/about': return <AboutPage />;
     case '/resume': return <ResumePage />;
     case '/newsletter': return <NewsletterPage />;

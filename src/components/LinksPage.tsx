@@ -36,6 +36,7 @@ const groups: LinkGroup[] = [
   {
     id: 'tools', title: 'Interactive tools', shortcut: 'Tools',
     links: [
+      { label: 'Live Markets Sentiment', detail: 'Explore market momentum and historical probabilities by timeframe.', href: '/market-sentiment/', icon: 'poll', featured: true },
       { label: weeklyMarket.title, detail: 'Vote on the rupee and return for Friday’s result.', href: weeklyMarket.path, icon: 'poll', featured: true },
       { label: calculator.title, detail: 'Compare monthly SIPs with a one-time investment.', href: calculator.path, icon: 'calculator' },
       { label: 'SIP Goal Tracker', detail: 'Log contributions and see when you could reach your target.', href: calculator.path + '#sip-goal', icon: 'target' },
