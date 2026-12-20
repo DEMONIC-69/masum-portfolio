@@ -1,3 +1,4 @@
+import CandleChart from './CandleChart';
 import { loadMarketFeed } from '../marketFeed';
 import type { MarketFeed } from '../marketFeedTypes';
 import { useEffect, useMemo, useState } from 'react';
@@ -53,17 +54,6 @@ function analyze(candles: Candle[], interval: Interval) {
   const direction = probability === null ? 'Insufficient history' : probability >= 55 ? 'Bullish' : probability <= 45 ? 'Bearish' : 'Neutral';
   const momentum = 100 * (candles[last].close / candles[last - momentumWindow].close - 1);
   return { ...current, sample, flat, probability, direction, momentum, baseline, window, momentumWindow };
-}
-
-function Sparkline({ candles }: { candles: Candle[] }) {
-  const values = candles.slice(-80).map(c => c.close);
-  const min = Math.min(...values), max = Math.max(...values);
-  const points = values.map((v, i) => [i * 600 / Math.max(1, values.length - 1), 110 - 96 * (v - min) / (max - min || 1)]);
-  const line = points.map(([x, y], i) => (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1)).join(' ');
-  return <svg viewBox="0 0 600 125" preserveAspectRatio="none" role="img" aria-label="Recent closing prices" className="mt-5 h-32 w-full overflow-visible">
-    <path d={line + ' L600 125 L0 125 Z'} fill="currentColor" opacity=".08" />
-    <path d={line} fill="none" stroke="currentColor" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
-  </svg>;
 }
 
 export default function MarketSentiment() {
@@ -123,7 +113,7 @@ export default function MarketSentiment() {
             className={'min-h-10 min-w-12 rounded-lg border px-3 text-sm ' + (interval === item ? 'border-gold-bright bg-gold/15 text-gold-bright' : 'border-white/15 text-mist hover:border-gold/60')}>{item}</button>)}
         </div>
       </section>
-      <section className="mt-7 rounded-2xl border border-white/15 bg-gradient-to-br from-[#222018] via-ink-2 to-ink p-5 sm:p-8" aria-live="polite">
+      <section className="mt-7 rounded-2xl border border-white/15 bg-gradient-to-br from-[#222018] via-ink-2 to-ink p-5 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div><p className="text-xs uppercase tracking-widest text-gold-bright">{selected.ticker} · {interval}</p>
             <h2 className="mt-2 font-display text-4xl">{selected.name}</h2></div>
@@ -135,7 +125,7 @@ export default function MarketSentiment() {
           {feed.proxy && <p className="mt-4 rounded-lg border border-gold/40 p-3 text-sm text-gold-bright">Showing {feed.proxy} ({feed.instrument}), a proxy for {selected.name}. Prices may differ from the official index.</p>}
           <p className="mt-5 text-3xl tabular-nums">{last.close.toLocaleString('en-US', { maximumFractionDigits: 4 })}</p>
           <p className="mt-1 text-xs text-mist">{feed.source === 'biquote' ? <a className="underline" href="https://api.biquote.io/docs/" target="_blank" rel="noreferrer">biquote</a> : feed.source} · Last closed candle opened {new Date(last.time * 1000).toLocaleString()} {stale ? '· Older data / market may be closed' : ''}</p>
-          <div className={tone}><Sparkline candles={feed.candles} /></div>
+          <CandleChart key={market + interval} candles={feed.candles} liveCandle={feed.liveCandle} interval={interval} symbol={feed.instrument} />
           {analysis ? <div className="mt-5 grid gap-5 border-t border-white/15 pt-5 lg:grid-cols-[1fr_1.4fr]">
             <div>
               <p className="text-xs uppercase tracking-widest text-mist">Price sentiment</p>

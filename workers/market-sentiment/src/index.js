@@ -50,8 +50,10 @@ async function krakenData(timeframe, minutes) {
   if (!response.ok || data.error?.length || !data.result) throw new Error('Feed unavailable');
   const rows = Object.values(data.result).find(Array.isArray);
   if (!rows) throw new Error('Feed unavailable');
-  const candles = rows.map(r => ({ time: Number(r[0]), open: Number(r[1]), high: Number(r[2]), low: Number(r[3]), close: Number(r[4]) })).filter(valid).slice(0, -1);
-  return timeframe === '1mo' ? calendarBars(candles, timeframe) : candles;
+  const all = rows.map(r => ({ time: Number(r[0]), open: Number(r[1]), high: Number(r[2]), low: Number(r[3]), close: Number(r[4]) })).filter(valid);
+  const liveCandle = timeframe === '1mo' ? undefined : all[all.length - 1];
+  const closed = all.slice(0, -1);
+  return { candles: timeframe === '1mo' ? calendarBars(closed, timeframe) : closed, liveCandle };
 }
 export default {
   async fetch(request, env) {
@@ -71,8 +73,8 @@ export default {
     }
     if (market === 'btc') {
       try {
-        const candles = await krakenData(timeframe, period[1]);
-        if (candles.length) return reply({ candles, source: 'Kraken', instrument: 'BTC/USD' });
+        const { candles, liveCandle } = await krakenData(timeframe, period[1]);
+        if (candles.length) return reply({ candles, liveCandle, source: 'Kraken', instrument: 'BTC/USD' });
       } catch { /* Report unavailable data below. */ }
     }
     return reply({ error: 'No current feed is available for this instrument or timeframe.' }, 503);

@@ -41,14 +41,20 @@ export async function loadMarketFeed(market: string, interval: Timeframe, signal
       const response = await fetch(url, { signal });
       if (!response.ok) throw new Error('Feed unavailable');
       const data = await response.json() as { bars: { openTime: string; open: number; high: number; low: number; close: number; isOpen: boolean }[] };
-      let candles = data.bars.filter(b => !b.isOpen).map(b => ({
+      const normalize = (b: typeof data.bars[number]) => ({
         time: Date.parse(b.openTime) / 1000, open: Number(b.open), high: Number(b.high), low: Number(b.low), close: Number(b.close),
-      })).filter(c => [c.time, c.open, c.high, c.low, c.close].every(Number.isFinite) && c.close > 0)
+      });
+      const valid = (c: ReturnType<typeof normalize>) => [c.time, c.open, c.high, c.low, c.close].every(Number.isFinite) && c.close > 0;
+      const openBar = data.bars.find(b => b.isOpen);
+      const duration: Record<Timeframe, number> = { '1m': 60, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '4h': 14400, '1d': 86400, '1w': 604800, '1mo': 2678400 };
+      const candidate = openBar && interval !== '1w' && interval !== '1mo' ? normalize(openBar) : undefined;
+      const liveCandle = candidate && valid(candidate) && Date.now() / 1000 - candidate.time < duration[interval] * 2 ? candidate : undefined;
+      let candles = data.bars.filter(b => !b.isOpen).map(normalize).filter(valid)
         .sort((a, b) => a.time - b.time);
       const latest = candles[candles.length - 1];
       if (!latest || Date.now() - latest.time * 1000 > 14 * 86400000) throw new Error('Feed stale');
       if (interval === '1w' || interval === '1mo') candles = calendarBars(candles, interval);
-      if (candles.length) return { candles, source: 'biquote', instrument: item.symbol, proxy: item.proxy };
+      if (candles.length) return { candles, source: 'biquote', instrument: item.symbol, proxy: item.proxy, liveCandle };
     } catch { if (signal.aborted) throw new Error('Request cancelled'); }
   }
   throw new Error('Feed unavailable');
