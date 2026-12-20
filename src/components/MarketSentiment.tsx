@@ -1,4 +1,5 @@
 import CandleChart from './CandleChart';
+import MarketContext from './MarketContext';
 import { loadMarketFeed } from '../marketFeed';
 import type { MarketFeed } from '../marketFeedTypes';
 import { useEffect, useMemo, useState } from 'react';
@@ -147,6 +148,7 @@ export default function MarketSentiment() {
           {loadedAt && <p className="mt-4 text-xs text-mist">Checked {loadedAt.toLocaleTimeString()} · Refreshes every minute while visible</p>}
         </>}
       </section>
+      <MarketContext key={market} market={market} interval={interval} feed={feed} />
       <details className="mt-7 rounded-xl border border-white/15 p-5 text-sm text-mist">
         <summary className="cursor-pointer font-semibold text-bone">How are the probabilities calculated?</summary>
         <p className="mt-3 leading-relaxed">This rule-based analysis compares the current position relative to the 20-candle average and five-candle momentum with past candles in the same conditions. Monthly views use three and two candles. If fewer than 20 comparable moves exist, the meter uses the overall historical baseline. It estimates the next close direction from non-flat moves, adding one to each count. At least 12 non-flat moves are required.</p>
