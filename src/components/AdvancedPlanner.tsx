@@ -67,9 +67,7 @@ export default function AdvancedPlanner() {
   }]);
   function exportCsv() {
     if (!end) return;
-    const csv = ['Year,Contributions,Projected value,Gain or loss', ...points.map(p =>
-      [p.year, p.invested.toFixed(2), p.value.toFixed(2), (p.value - p.invested).toFixed(2)].join(','))].join('
-');
+    const csv = ['Year,Contributions,Projected value,Gain or loss', ...points.map(p => [p.year, p.invested.toFixed(2), p.value.toFixed(2), (p.value - p.invested).toFixed(2)].join(','))].join(String.fromCharCode(10));
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
     const a = document.createElement('a'); a.href = url; a.download = 'investment-projection.csv'; a.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
