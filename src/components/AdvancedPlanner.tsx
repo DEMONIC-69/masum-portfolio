@@ -118,6 +118,43 @@ export default function AdvancedPlanner() {
           <p className="mt-4 text-xs leading-relaxed text-mist">Contributions occur at the start of each month. Annual returns are converted to effective monthly rates. SIP increases apply every 12 contributions. Estimates exclude taxes and fees and do not guarantee returns.</p>
         </section>
       </div>
+      <section className="mt-12 space-y-5" aria-labelledby="why-advanced-sip">
+        <div className="max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-widest text-gold-bright">About this planner</p>
+          <h2 id="why-advanced-sip" className="mt-2 text-2xl font-semibold sm:text-3xl">Why I built an advanced SIP calculator</h2>
+          <p className="mt-3 leading-relaxed text-mist">Basic SIP calculators are everywhere, and they are useful for a quick estimate. Real investment plans often involve more than one monthly SIP, additional lump sums and contributions that increase over time. I built this calculator to bring those decisions into one portfolio projection in Indian rupees.</p>
+          <p className="mt-3 text-sm text-mist">Built by <a href="/about/" className="text-gold-bright underline">Masum Kaji</a> for exploring investment scenarios.</p>
+        </div>
+        <h2 className="text-xl font-semibold">Advanced SIP and lump-sum features</h2>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            ['Multiple investments', 'Combine several SIPs and lump sums in a single portfolio.'],
+            ['Flexible timing', 'Set a start month and choose each SIP duration.'],
+            ['Annual step-up SIP', 'Increase monthly contributions by a chosen percentage each year.'],
+            ['Individual return assumptions', 'Compare investments using different annual return estimates.'],
+            ['Inflation adjustment', 'See an estimated future value in today’s purchasing power.'],
+            ['Growth breakdown', 'Review contributions, gain or loss, the growth chart and yearly CSV export.'],
+          ].map(([title, description]) => <li key={title} className="rounded-xl border border-white/15 bg-ink-2 p-4">
+            <h3 className="font-semibold text-gold-bright">{title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-mist">{description}</p>
+          </li>)}
+        </ul>
+        <div className="max-w-3xl space-y-3">
+          <h2 className="text-xl font-semibold">Frequently asked questions</h2>
+          <details className="rounded-xl border border-white/15 p-4">
+            <summary className="cursor-pointer font-semibold">How is this different from a basic SIP calculator?</summary>
+            <p className="mt-2 text-sm leading-relaxed text-mist">A basic calculator usually projects one recurring contribution. This planner combines multiple SIPs and lump sums with separate start dates, return assumptions and optional annual SIP increases.</p>
+          </details>
+          <details className="rounded-xl border border-white/15 p-4">
+            <summary className="cursor-pointer font-semibold">Can I combine a monthly SIP with a future lump sum?</summary>
+            <p className="mt-2 text-sm leading-relaxed text-mist">Yes. Add a SIP for your monthly investment and a lump sum with its own start month. The projection combines both over your selected horizon.</p>
+          </details>
+          <details className="rounded-xl border border-white/15 p-4">
+            <summary className="cursor-pointer font-semibold">Are the projected returns guaranteed?</summary>
+            <p className="mt-2 text-sm leading-relaxed text-mist">No. The calculator uses your assumed annual rates and excludes taxes and fees. Actual market returns can vary and losses are possible.</p>
+          </details>
+        </div>
+      </section>
       <footer className="mt-8 border-t border-white/15 pt-4 text-sm text-mist"><a href="/links/">All tools</a></footer>
     </div>
   </main>;
